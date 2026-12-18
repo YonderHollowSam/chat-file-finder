@@ -2,7 +2,7 @@
 
 涉及安全或隐私的问题请先读 [SECURITY.md](SECURITY.md)。首次提交需要复核 Git 作者和提交者的显示名与邮箱，不要把私人数据写入提交记录。
 
-本地开发从 `ChatFileFinder.sln` 开始。执行 `./scripts/build.ps1 -TestOnly` 运行隔离检查，执行 `./scripts/check-source.ps1` 检查当前目录是否包含敏感或未批准的文件。集成测试的范围见[发布检查](docs/RELEASE.md)。
+本地开发从 `ChatFileFinder.sln` 开始。执行 `./scripts/build.ps1 -TestOnly` 运行隔离检查，执行 `./scripts/check-source.ps1` 检查当前目录是否包含敏感或未批准的文件。在 macOS 和 Linux 上可用 .NET 10 SDK 执行 `dotnet run --project tests/Portable/PortableChecks.csproj -c Release` 验证共享代码。
 
 - 新增协议样本只允许使用构造数据。不要提交真实会话、认证文件、令牌、私人项目路径或聊天截图。
 - 修改模型判断时，给出字段来源、缺失时的行为、跨线程和乱序测试。不得用猜测填补服务端字段。

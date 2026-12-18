@@ -6,7 +6,7 @@
 
 **[Report a vulnerability privately](https://github.com/YonderHollowSam/chat-file-finder/security/advisories/new).** Sign in to GitHub and use **Security → Report a vulnerability** on the correct repository. If the button is absent, do not post sensitive information publicly. Supply version, platform, impact and minimal steps using synthetic data. Do not include tokens, raw logs, chats, real paths or unredacted screenshots.
 
-[GitHub 私密报告指引](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately) · [维护者设置与验收](docs/PRIVATE-REPORTING.md)
+[GitHub 私密报告指引](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately)
 
 ## 隐私与安全边界
 
@@ -51,7 +51,7 @@
 
 ## 更新信任
 
-当前预览版未配置公网更新服务器。带固定 HTTPS 地址的构建也须用户明确同意才会联网，授权不会自动转移到其他地址。自动检查只读取清单，确认升级才下载文件。更新请求不使用 Cookie、默认用户凭据或活动追踪头。服务器可见 IP、时间和请求路径。测试只使用进程内的临时信任根，不把测试证书加入系统。当前通道私钥仅在本机 Windows 密钥存储中，程序内嵌验证公钥。公钥变更须由维护者单独核查。更新包会在暂存、交接和替换时复核，不从清单接受任意下载地址或启动命令。请使用受信任的本地安装目录。详见[更新与恢复](docs/UPDATES.md)。
+当前预览版未配置公网更新服务器。带固定 HTTPS 地址的构建也须用户明确同意才会联网，授权不会自动转移到其他地址。自动检查只读取清单，确认升级才下载文件。更新请求不使用 Cookie、默认用户凭据或活动追踪头。服务器可见 IP、时间和请求路径。测试只使用进程内的临时信任根，不把测试证书加入系统。程序内嵌验证公钥，源码和程序均不包含签名私钥。公钥变更须由维护者单独核查。更新包会在暂存、交接和替换时复核，不从清单接受任意下载地址或启动命令。请使用受信任的本地安装目录。详见[更新与恢复](docs/USAGE.zh-CN.md#管理更新)。
 
 ## 第二阶段数据范围
 

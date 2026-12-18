@@ -319,7 +319,6 @@ static class Program
     [STAThread] public static int Main(string[] args)
     {
         Console.OutputEncoding=new System.Text.UTF8Encoding(false);
-        if(args is ["--render-media"])return Showcase.Run();
         if(args is ["--soak",var time] && int.TryParse(time,out int seconds))return Soak.Run(seconds);
         if(args is ["--benchmark"])return Performance.Run();
         if(args is ["--local-summary"])return PhaseThree.Summary();
@@ -329,8 +328,7 @@ static class Program
             catch(Exception e){Console.WriteLine("Update fixture unavailable or invalid: "+e.GetType().Name);return 1;}
         }
         if(args.FirstOrDefault()=="--stock-ui")return StockChecks.Ui(args);
-        bool preview=args is ["--preview-home"];
-        if(!preview)Core();
+        Core();
         var tmp=Directory.CreateTempSubdirectory("watch-merge-");
         var app=new WatchDesktop.App();
         app.InitializeComponent();
@@ -374,7 +372,6 @@ static class Program
                 Assert(l.OpenStep.Text=="Open Codex","English launcher names Codex");
                 Assert(l.ProductTitle.Text=="Chat File Finder" && l.Title==l.ProductTitle.Text && l.Tray.Text==l.Title,"English product, title and tray");
                 Save(l,"idle-en");
-                if(preview){exit=0;return;}
                 Assert(l.ExitButton.TranslatePoint(new Point(),l.Panel).X<l.Alt.TranslatePoint(new Point(),l.Panel).X &&
                     l.TrayButton.TranslatePoint(new Point(l.TrayButton.ActualWidth,0),l.Panel).X<l.Alt.TranslatePoint(new Point(),l.Panel).X,
                     "English action buttons do not overlap");
@@ -399,7 +396,6 @@ static class Program
                 }
                 await OnlineChecks.Run(l,tmp.FullName,Assert,SaveVisual);
                 HealthChecks.Run(Assert,tmp.FullName);
-                DocsDemos.Render(tmp.FullName,Assert,SaveVisual);
                 await PhaseThree.Test(tmp.FullName,Assert,SaveVisual);
                 DirectFiles(l,tmp.FullName);
                 await ChatFiles(tmp.FullName);
