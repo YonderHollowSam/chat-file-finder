@@ -8,6 +8,8 @@ ChatFileFinder.sln
 compatibility.json
 CONTRIBUTING.md
 Directory.Build.props
+docs/images/download-en.svg
+docs/images/download.svg
 docs/images/launcher-en.png
 docs/images/launcher.png
 docs/images/tour-en.gif

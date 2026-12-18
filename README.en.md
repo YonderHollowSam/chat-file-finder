@@ -6,9 +6,26 @@ This independent Windows utility works with saved Codex desktop chats. It can al
 
 Windows x64 · [MPL-2.0](LICENSE) · 2.8.0-preview.1 · [简体中文](README.md) · [Preview limits](docs/PREVIEW.md) · [Privacy](SECURITY.md)
 
-> **Source preview** · [Download current source ZIP](https://github.com/YonderHollowSam/chat-file-finder/archive/refs/heads/main.zip) · [Report a vulnerability privately](https://github.com/YonderHollowSam/chat-file-finder/security/advisories/new)
->
-> No prebuilt EXE is distributed in this release. Build on Windows x64 with the .NET 10 SDK and PowerShell 7.2+. Monitoring is off on first use.
+[![Download EXE for Windows x64](docs/images/download-en.svg)](https://github.com/YonderHollowSam/chat-file-finder/releases/download/v2.8.0-preview.1-lite/ChatFileFinder.exe)
+
+**1.53 MB** · Unsigned preview · [Release notes](https://github.com/YonderHollowSam/chat-file-finder/releases/tag/v2.8.0-preview.1-lite) · [SHA256SUMS.txt](https://github.com/YonderHollowSam/chat-file-finder/releases/download/v2.8.0-preview.1-lite/SHA256SUMS.txt) · [Report a vulnerability privately](https://github.com/YonderHollowSam/chat-file-finder/security/advisories/new)
+
+**First launch** · If needed, visit [Microsoft's .NET 10 downloads](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). Under the latest **.NET Desktop Runtime 10.0.x**, install **Windows → x64** once. No SDK or compilation is needed.
+
+**SHA-256** · `59dff2982b5b46475ec12bfe91e1d8b53cc02f4dfa5ac2446000845c92014207`
+
+<details>
+<summary>Verify ChatFileFinder.exe before opening</summary>
+
+The preview is unsigned. Keep Windows protections enabled. Open PowerShell in the download folder and run
+
+```powershell
+(Get-FileHash -Algorithm SHA256 -LiteralPath .\ChatFileFinder.exe).Hash
+```
+
+Compare all 64 characters with the value above, ignoring letter case. If they differ, do not run the file.
+
+</details>
 
 ![A 17-second demo with synthetic data. Search for Report, select the PDF in Final, filter tokens by Atlas and compare model labels for Orion.](docs/images/tour-en.gif)
 
@@ -16,7 +33,7 @@ Windows x64 · [MPL-2.0](LICENSE) · 2.8.0-preview.1 · [简体中文](README.md
 
 ## Find a file from a chat
 
-1. Extract the source. In PowerShell, run `./scripts/build.ps1` from the source root. Open `artifacts/release/2.8.0-preview.1/win-x64/ChatFileFinder.exe` and select **EN** on the [launcher](docs/images/launcher-en.png).
+1. Save [ChatFileFinder.exe](https://github.com/YonderHollowSam/chat-file-finder/releases/download/v2.8.0-preview.1-lite/ChatFileFinder.exe) in a new local folder. Double-click it and select **EN** on the [home screen](docs/images/launcher-en.png).
 2. Type a filename on the home screen and press Enter to search **Recent files** across up to 12 chats in one project. Choose **Chat files** to select a project and chat with the same filter.
 3. When two PDFs are called `Report.pdf`, check the folder before you double-click. The example shows one in `Final` and one in `Draft`. Already have a path? Paste it into **Open files** and select **Open folder** to reveal it in Explorer.
 
@@ -42,6 +59,8 @@ File search and usage analytics work without restarting Codex. Monitoring starts
 - This independent project has no OpenAI endorsement. The locally built EXE has no Windows Authenticode release signature. This preview has no public update endpoint. Builds with a fixed HTTPS source require opt-in. Scheduled checks fetch only signed metadata. Downloading and installing require confirmation and an idle client.
 
 ## Build from source
+
+The [source for the lightweight EXE](https://github.com/YonderHollowSam/chat-file-finder/tree/v2.8.0-preview.1-lite) is also embedded in the download. The following command bundles the runtime, producing a larger EXE with a different checksum.
 
 On Windows x64 with PowerShell 7.2+ and the .NET 10 SDK, run the following command from the repository root. The first build restores runtime dependencies.
 

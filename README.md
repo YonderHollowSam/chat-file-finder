@@ -6,9 +6,26 @@
 
 Windows x64 · [MPL-2.0](LICENSE) · 2.8.0-preview.1 · [English](README.en.md) · [预览版限制](docs/PREVIEW.md) · [使用说明](docs/USAGE.zh-CN.md) · [隐私说明](SECURITY.md)
 
-> **源码预览版** · [下载最新源码 ZIP](https://github.com/YonderHollowSam/chat-file-finder/archive/refs/heads/main.zip) · [私密报告漏洞](https://github.com/YonderHollowSam/chat-file-finder/security/advisories/new)
->
-> 本次不提供预编译 EXE。请在 Windows x64 上使用 .NET 10 SDK 和 PowerShell 7.2+ 构建。首次启动默认关闭模型监测。
+[![下载轻量版 EXE · Windows x64](docs/images/download.svg)](https://github.com/YonderHollowSam/chat-file-finder/releases/download/v2.8.0-preview.1-lite/ChatFileFinder.exe)
+
+**1.53 MB** · 未签名预览版 · [发布说明](https://github.com/YonderHollowSam/chat-file-finder/releases/tag/v2.8.0-preview.1-lite) · [下载 SHA256SUMS.txt](https://github.com/YonderHollowSam/chat-file-finder/releases/download/v2.8.0-preview.1-lite/SHA256SUMS.txt) · [私密报告漏洞](https://github.com/YonderHollowSam/chat-file-finder/security/advisories/new)
+
+**首次运行**　已有 .NET 10 桌面运行时 x64 可直接打开。缺少时请到[微软官方下载页](https://dotnet.microsoft.com/zh-cn/download/dotnet/10.0)，找到最新的 **.NET Desktop Runtime 10.0.x（桌面运行时）**，选择 **Windows → x64** 安装一次。无需安装 SDK 或自行编译。
+
+**SHA-256**　`59dff2982b5b46475ec12bfe91e1d8b53cc02f4dfa5ac2446000845c92014207`
+
+<details>
+<summary>如何在打开前校验 ChatFileFinder.exe</summary>
+
+此预览版尚未做 Windows 数字签名。请保留系统安全防护，在下载目录打开 PowerShell，执行以下命令。
+
+```powershell
+(Get-FileHash -Algorithm SHA256 -LiteralPath .\ChatFileFinder.exe).Hash
+```
+
+核对全部 64 位字符，英文字母大小写可忽略。如有不同，请勿运行。
+
+</details>
 
 ![约 17 秒的合成演示。搜索月报，选择 Final 目录中的 PDF，筛选 Atlas 的 Token 用量，再查看 Orion 的模型标识差异。](docs/images/tour.gif)
 
@@ -16,7 +33,7 @@ Windows x64 · [MPL-2.0](LICENSE) · 2.8.0-preview.1 · [English](README.en.md) 
 
 ## 第一次用，先找一份文件
 
-1. 解压源码，打开源码目录，在 PowerShell 中执行 `./scripts/build.ps1`。测试通过后双击 `artifacts/release/2.8.0-preview.1/win-x64/ChatFileFinder.exe`。[查看启动界面](docs/images/launcher.png)
+1. 把 [ChatFileFinder.exe](https://github.com/YonderHollowSam/chat-file-finder/releases/download/v2.8.0-preview.1-lite/ChatFileFinder.exe) 保存到单独的本地文件夹，双击运行。[查看启动界面](docs/images/launcher.png)
 2. 在首页输入关键词，按回车查 **最近交付**，范围是同一项目最近 12 个会话。需要指定项目和对话时点 **从对话选文件**，可带着关键词继续筛选。
 3. 两份文件都叫 `月报.pdf` 时，先核对 `Final` 和 `Draft` 目录，再双击目标文件。已知完整路径时，直接粘贴到 **文件直开**，点 **打开所在目录** 即可在资源管理器中定位。
 
@@ -42,6 +59,8 @@ Windows x64 · [MPL-2.0](LICENSE) · 2.8.0-preview.1 · [English](README.en.md) 
 - 本工具由独立开发者维护，未获 OpenAI 官方背书。本地构建的 EXE 尚无 Windows Authenticode 发布签名。本版未绑定公网地址，默认检查本地签名目录。带固定 HTTPS 源的构建需先授权联网，自动检查只读清单。下载和安装需确认且客户端空闲。[兼容、更新与回退](docs/USAGE.zh-CN.md#管理更新)
 
 ## 从源码运行
+
+[轻量版对应源码](https://github.com/YonderHollowSam/chat-file-finder/tree/v2.8.0-preview.1-lite)也已内嵌在下载的 EXE 中。以下命令会将 .NET 运行时一起打包，因此生成的文件更大，校验值也与轻量版不同。
 
 在 Windows x64 上准备 PowerShell 7.2+ 和 .NET 10 SDK。从仓库根目录执行以下命令。首次构建需还原运行时依赖。
 

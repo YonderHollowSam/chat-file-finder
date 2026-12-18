@@ -16,7 +16,7 @@
 
 公开候选使用独立名称对话文件助手 / Chat File Finder。Codex 仅用于说明兼容性或标识被操作的客户端。几何图标及其生成脚本随项目源码提供。代码和素材许可不授予商标权，也不表示 OpenAI 为本项目背书。再分发时请清楚标示来源，避免让使用者误认官方版本。名称仅做了公开检索初筛，未做正式商标清查。[MPL 第 2.3 节](https://www.mozilla.org/en-US/MPL/2.0/) · [OpenAI 品牌指引](https://openai.com/brand/)
 
-Microsoft .NET 运行时和第三方组件依其各自条款提供。本仓库仅分发项目源码，不附带运行时二进制文件、原版 Codex 或用户会话。[.NET 许可说明](https://github.com/dotnet/core/blob/main/license-information.md) · [Windows 组件说明](https://github.com/dotnet/core/blob/main/license-information-windows.md)
+Microsoft .NET 运行时和第三方组件依其各自条款提供。GitHub Releases 的 Windows x64 轻量版由系统安装的 .NET 10 桌面运行时提供支持。EXE 内含应用启动宿主，对应的 MIT 许可及第三方声明在导出源码包的 `notices/Microsoft.NETCore.App.Host.win-x64/10.0.16/` 下。轻量版不附带完整运行时、原版 Codex 或用户会话。[.NET 许可说明](https://github.com/dotnet/core/blob/main/license-information.md) · [Windows 组件说明](https://github.com/dotnet/core/blob/main/license-information-windows.md)
 
 ## Windows 自包含包
 
@@ -32,4 +32,4 @@ Starting with 2.5.0-preview.2, the project’s own code, build files, tests, scr
 
 To obtain the corresponding source offline, open **Updates → License and source → Export source ZIP**, or run the packaged application with `--export-source` from a writable folder. The build script writes the matching ZIP to `artifacts/release/`. Follow README.en.md to rebuild.
 
-When distributing a modified executable, make the covered source, including modifications, available under MPL-2.0 and inform recipients how to obtain it. Retain applicable notices. The license does not grant trademark rights or imply endorsement. Third-party components retain their own licenses. This repository distributes source only. The [.NET Library license](https://dotnet.microsoft.com/en-us/dotnet_library_license.htm) and [Windows SDK terms](https://learn.microsoft.com/en-us/legal/windows-sdk/license) apply to specific binaries. Confirm distribution obligations before redistributing the self-contained package. The official Codex application and external test fixtures are not included.
+When distributing a modified executable, make the covered source, including modifications, available under MPL-2.0 and inform recipients how to obtain it. Retain applicable notices. The license does not grant trademark rights or imply endorsement. Third-party components retain their own licenses. The lightweight Windows x64 EXE uses the installed .NET 10 Desktop Runtime. Its offline source export includes the MIT license and third-party notices for the application host under `notices/Microsoft.NETCore.App.Host.win-x64/10.0.16/`. The [.NET Library license](https://dotnet.microsoft.com/en-us/dotnet_library_license.htm) and [Windows SDK terms](https://learn.microsoft.com/en-us/legal/windows-sdk/license) apply to specific binaries. Confirm distribution obligations before redistributing the self-contained package. The official Codex application and external test fixtures are not included.
