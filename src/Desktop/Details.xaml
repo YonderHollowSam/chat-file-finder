@@ -1,0 +1,108 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<Window x:Class="WatchDesktop.Details" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="{DynamicResource '对话文件助手 · 监测详情与数据源'}" Icon="{StaticResource AppIcon}"
+ Width="1160" Height="625" MinWidth="720" MinHeight="460" Background="#101010"
+ WindowStartupLocation="CenterScreen" FontFamily="Microsoft YaHei UI" FontSize="13" Foreground="{StaticResource Ink}">
+ <DockPanel Margin="16">
+  <StackPanel DockPanel.Dock="Top">
+   <TextBlock Name="Heading" FontSize="17" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+   <TextBlock Name="Stats" Margin="0,4,0,12" Style="{StaticResource Small}"/>
+  </StackPanel>
+  <TextBlock DockPanel.Dock="Bottom" Margin="0,11,0,0" Style="{StaticResource Small}"
+     Text="{DynamicResource '每行是一条证据，条数不等同于调用次数。用量模型只反映采样设置。标识不同不代表性能变化，也无法据此推断账号状态。'}"/>
+  <TabControl Name="Sections" Foreground="#F2F2F2" Background="#1C1C1C" BorderBrush="#343434">
+   <TabItem Header="{DynamicResource '并行项目'}" Padding="14,7">
+    <DockPanel Margin="8">
+     <TextBlock DockPanel.Dock="Top" Margin="4,5,0,9" Style="{StaticResource Small}" Text="{DynamicResource '每个线程显示最新轮次。双击一行可固定到主窗口。标识差异不代表明确改道。'}"/>
+     <DataGrid Name="Projects" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+       MouseDoubleClick="FocusProject" HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+       HorizontalGridLinesBrush="#333333" AlternatingRowBackground="#222222" ColumnHeaderHeight="32" RowHeight="30"
+       Background="#1C1C1C" BorderThickness="0" ClipboardCopyMode="None" FontSize="12">
+      <DataGrid.Columns>
+       <DataGridTextColumn Header="{DynamicResource '项目'}" Binding="{Binding Owner.Project}" Width="140"/>
+       <DataGridTextColumn Header="{DynamicResource '类型'}" Binding="{Binding Owner.RoleLabel}"/>
+       <DataGridTextColumn Header="{DynamicResource '线程'}" Binding="{Binding ThreadShort}"/>
+       <DataGridTextColumn Header="{DynamicResource '轮次'}" Binding="{Binding Best.Scope}"/>
+       <DataGridTextColumn Header="{DynamicResource '请求模型'}" Binding="{Binding RequestLabel}"/>
+       <DataGridTextColumn Header="{DynamicResource '响应标识'}" Binding="{Binding ServerLabel}"/>
+       <DataGridTextColumn Header="{DynamicResource '事件模型头'}" Binding="{Binding Best.Wire.HeaderText,TargetNullValue=—,FallbackValue=—}"/>
+       <DataGridTextColumn Header="{DynamicResource '本轮证据'}" Binding="{Binding Best.Label}"/>
+       <DataGridTextColumn Header="{DynamicResource '来源'}" Binding="{Binding Best.SourceLabel}"/>
+       <DataGridTextColumn Header="{DynamicResource '状态'}" Binding="{Binding Status}"/>
+       <DataGridTextColumn Header="{DynamicResource '最近活动'}" Binding="{Binding Activity}"/>
+      </DataGrid.Columns>
+     </DataGrid>
+    </DockPanel>
+   </TabItem>
+   <TabItem Header="{DynamicResource '模型头'}" Name="HeaderTab" Padding="14,7">
+    <DockPanel Margin="10">
+     <TextBlock DockPanel.Dock="Top" Name="HeaderStatus" Margin="0,3,0,8" TextWrapping="Wrap" Foreground="{StaticResource Bright}"/>
+     <TextBlock DockPanel.Dock="Bottom" Style="{StaticResource Small}" Margin="0,9,0,0"
+      Text="{DynamicResource '仅列出本次收到的最近 100 个事件模型头，包括无法归属的记录。未读原始 101 握手头。模型标识不同不等同于官方改道通知。'}"/>
+     <DataGrid Name="HeaderRows" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+       HeadersVisibility="Column" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#333333"
+       AlternatingRowBackground="#222222" ColumnHeaderHeight="32" RowHeight="30" Background="#1C1C1C"
+       BorderThickness="0" ClipboardCopyMode="None" FontSize="12">
+      <DataGrid.Columns>
+       <DataGridTextColumn Header="{DynamicResource '时间'}" Binding="{Binding Time}"/>
+       <DataGridTextColumn Header="{DynamicResource '传输'}" Binding="{Binding Wire}"/>
+       <DataGridTextColumn Header="{DynamicResource '模型标识'}" Binding="{Binding Value}"/>
+       <DataGridTextColumn Header="{DynamicResource '归属'}" Binding="{Binding Assignment}"/>
+       <DataGridTextColumn Header="{DynamicResource '项目'}" Binding="{Binding Project}"/>
+       <DataGridTextColumn Header="{DynamicResource '线程'}" Binding="{Binding Thread}"/>
+       <DataGridTextColumn Header="{DynamicResource '响应'}" Binding="{Binding Response}"/>
+       <DataGridTextColumn Header="{DynamicResource '事件类型'}" Binding="{Binding Event}"/>
+       <DataGridTextColumn Header="{DynamicResource '字段位置'}" Binding="{Binding Path}"/>
+       <DataGridTextColumn Header="{DynamicResource '头名称'}" Binding="{Binding Name}"/>
+      </DataGrid.Columns>
+     </DataGrid>
+    </DockPanel>
+   </TabItem>
+   <TabItem Header="{DynamicResource '最近 100 条事件'}" Padding="14,7">
+    <DockPanel Margin="8">
+     <DockPanel DockPanel.Dock="Top" Margin="0,0,0,9">
+      <Button DockPanel.Dock="Right" Content="{DynamicResource '导出脱敏数据'}" Click="Export"/>
+      <CheckBox Name="Only" Margin="5,0,18,0" Content="{DynamicResource '仅所选线程'}" Click="Filter"/>
+      <ComboBox Name="Period" Width="132" HorizontalAlignment="Left" VerticalContentAlignment="Center"
+                SelectedIndex="0" SelectionChanged="Filter">
+       <ComboBoxItem Content="{DynamicResource '全部记录'}"/><ComboBoxItem Content="{DynamicResource '仅实时'}"/><ComboBoxItem Content="{DynamicResource '仅历史'}"/>
+       <ComboBoxItem Content="{DynamicResource '仅服务端证据'}"/>
+      </ComboBox>
+     </DockPanel>
+     <DataGrid Name="Items" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+       CanUserSortColumns="False" HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+       HorizontalGridLinesBrush="#333333" AlternatingRowBackground="#222222" ColumnHeaderHeight="32" RowHeight="29"
+       Background="#1C1C1C" BorderThickness="0" ClipboardCopyMode="None" FontSize="12">
+      <DataGrid.Columns>
+       <DataGridTextColumn Header="{DynamicResource '类型'}" Binding="{Binding Epoch}"/>
+       <DataGridTextColumn Header="{DynamicResource '时间'}" Binding="{Binding Clock}"/>
+       <DataGridTextColumn Header="{DynamicResource '线程'}" Binding="{Binding Thread}"/>
+       <DataGridTextColumn Header="{DynamicResource '轮次'}" Binding="{Binding Scope}"/>
+       <DataGridTextColumn Header="{DynamicResource '证据'}" Binding="{Binding Label}"/>
+       <DataGridTextColumn Header="{DynamicResource '请求模型'}" Binding="{Binding Request}"/>
+       <DataGridTextColumn Header="{DynamicResource '服务端报告'}" Binding="{Binding Server}"/>
+       <DataGridTextColumn Header="{DynamicResource '响应'}" Binding="{Binding Response}"/>
+       <DataGridTextColumn Header="{DynamicResource '来源'}" Binding="{Binding Source}"/>
+       <DataGridTextColumn Header="{DynamicResource '说明'}" Binding="{Binding ReportNote}"/>
+      </DataGrid.Columns>
+     </DataGrid>
+    </DockPanel>
+   </TabItem>
+   <TabItem Header="{DynamicResource '来源与目录'}" Padding="14,7">
+    <DockPanel Margin="14">
+     <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+      <Button Content="{DynamicResource '选择 Codex 目录'}" Margin="0,0,10,0" Click="ChooseHome"/>
+      <Button Content="{DynamicResource '选择 WSL 目录'}" Margin="0,0,10,0" Click="ChooseWsl"/>
+      <Button Content="{DynamicResource '选择 TUI 日志'}" Margin="0,0,10,0" Click="ChooseLog"/>
+      <Button Content="{DynamicResource '恢复默认来源'}" Click="DefaultHome"/>
+     </WrapPanel>
+     <TextBlock Name="DirectoryLabel" DockPanel.Dock="Top" Style="{StaticResource Small}" Margin="0,4,0,10"/>
+     <TextBlock DockPanel.Dock="Bottom" Style="{StaticResource Small}" Margin="0,10,0,0" Text="{DynamicResource '来源切换仅对本次运行有效，会清空在内存中的事件。Windows 与 WSL 分开查看。手选日志仅接受 Codex TUI 的完整诊断行。'}"/>
+     <ScrollViewer VerticalScrollBarVisibility="Auto">
+      <TextBlock Name="Health" Foreground="#DEDEDE" FontSize="13" TextWrapping="Wrap" LineHeight="21"/>
+     </ScrollViewer>
+    </DockPanel>
+   </TabItem>
+  </TabControl>
+ </DockPanel>
+</Window>

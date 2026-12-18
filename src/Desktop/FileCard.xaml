@@ -1,0 +1,106 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<UserControl x:Class="CodexLaunch.FileCard"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ FontFamily="Microsoft YaHei UI" Foreground="#F2F2F2" FontSize="13" UseLayoutRounding="True"
+ TextOptions.TextFormattingMode="Display" TextOptions.TextRenderingMode="Grayscale">
+ <UserControl.Resources>
+  <ControlTemplate x:Key="PathInput" TargetType="TextBox">
+   <Border Background="Transparent"><ScrollViewer x:Name="PART_ContentHost" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/></Border>
+  </ControlTemplate>
+  <Style TargetType="Button">
+   <Setter Property="Foreground" Value="#EFEFEF"/><Setter Property="Background" Value="#343434"/>
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="Padding" Value="12,0"/>
+   <Setter Property="Template">
+    <Setter.Value><ControlTemplate TargetType="Button">
+     <Border Background="{TemplateBinding Background}" Name="Bg" Padding="{TemplateBinding Padding}" CornerRadius="7">
+      <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+     </Border>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bg" Property="Opacity" Value="0.78"/></Trigger>
+      <Trigger Property="IsPressed" Value="True"><Setter TargetName="Bg" Property="Opacity" Value="0.58"/></Trigger>
+      <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Bg" Property="BorderBrush" Value="#999999"/><Setter TargetName="Bg" Property="BorderThickness" Value="1"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value>
+   </Setter>
+  </Style>
+ </UserControl.Resources>
+ <Border x:Name="Surface" BorderBrush="#343434" Background="#1C1C1C" BorderThickness="1" CornerRadius="12" Padding="16,12,16,10">
+  <Grid>
+   <Grid.RowDefinitions>
+    <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+    <RowDefinition Height="28"/><RowDefinition Height="11"/><RowDefinition Height="36"/><RowDefinition Height="7"/><RowDefinition Height="*"/>
+   </Grid.RowDefinitions>
+   <StackPanel Name="SearchHome" Visibility="Collapsed">
+    <DockPanel>
+     <Path DockPanel.Dock="Left" Stroke="#EEEEEE" StrokeThickness="1.8" StrokeLineJoin="Round" Margin="0,3,11,0" VerticalAlignment="Center"
+           Data="M1,5 Q1,3 3,3 H10 L13,6 H22 Q24,6 24,8 V20 Q24,22 22,22 H3 Q1,22 1,20 Z M2,10 H23"/>
+     <TextBlock FontSize="21" FontWeight="SemiBold" Text="{DynamicResource '查找对话文件'}"/>
+    </DockPanel>
+    <TextBlock Margin="0,5,0,14" Text="{DynamicResource '按文件名查找，或在项目和对话中浏览。'}" Foreground="#BFBFBF" FontSize="13"/>
+    <Border Background="#111111" BorderBrush="#555555" BorderThickness="1" CornerRadius="8" Height="46">
+     <DockPanel Margin="14,0">
+      <Path DockPanel.Dock="Left" Data="M16,9 A7,7 0 1 1 2,9 A7,7 0 1 1 16,9 M14,14 L20,20" Stroke="#D0D0D0" StrokeThickness="1.7"
+         VerticalAlignment="Center" Margin="0,0,11,0"/>
+      <TextBlock DockPanel.Dock="Right" Text="↵" VerticalAlignment="Center" Foreground="#B4B4B4" Margin="10,0,0,0" FontSize="19"/>
+      <Grid>
+       <TextBox Name="Keyword" MaxLength="256" PreviewKeyDown="SearchKey" FontSize="15" Background="Transparent" BorderThickness="0"
+        Template="{StaticResource PathInput}" Foreground="#FFFFFF" SelectionBrush="#777777" CaretBrush="White" IsUndoEnabled="False"
+        VerticalContentAlignment="Center" AutomationProperties.Name="{DynamicResource '输入文件名或关键词，回车查最近交付'}"/>
+       <TextBlock Text="{DynamicResource '输入文件名或关键词，回车查最近交付'}" VerticalAlignment="Center" Foreground="#AAAAAA" IsHitTestVisible="False">
+        <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/>
+         <Style.Triggers><DataTrigger Binding="{Binding Text,ElementName=Keyword}" Value=""><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers>
+        </Style></TextBlock.Style>
+       </TextBlock>
+      </Grid>
+     </DockPanel>
+    </Border>
+   </StackPanel>
+   <Grid Name="ActionRow" Grid.Row="1" Visibility="Collapsed" Margin="0,12,0,14">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="10"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+    <Button Name="RecentFiles" Grid.Column="2" Content="{DynamicResource '最近交付'}" Click="RecentClick" Height="40" FontWeight="SemiBold" FontSize="14"
+            ToolTip="{DynamicResource '在选中项目最近 12 个会话里查找'}"/>
+   </Grid>
+   <DockPanel Grid.Row="2" Name="DirectHeader">
+    <Button Name="FromChat" Content="{DynamicResource '从对话选文件'}" Click="FromChatClick" Padding="10,0" DockPanel.Dock="Right"
+       ToolTip="{DynamicResource '选择本机 Codex 项目与对话，查看文件链接和文件变动'}"/>
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+     <Path Stroke="#EAEAEA" StrokeThickness="1.45" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+       VerticalAlignment="Center" Data="M7,3 H2 V16 H15 V11 M8,10 L17,1 M11,1 H17 V7"/>
+     <TextBlock Margin="9,0,12,0" Text="{DynamicResource '文件直开'}" VerticalAlignment="Center" FontSize="14" FontWeight="SemiBold"/>
+    </StackPanel>
+   </DockPanel>
+   <Grid Grid.Row="4">
+    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <Border CornerRadius="7" BorderThickness="1" Background="#131313" Margin="0,0,8,0">
+     <Border.Style><Style TargetType="Border">
+      <Setter Property="BorderBrush" Value="#414141"/>
+      <Style.Triggers><Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter Property="BorderBrush" Value="#AAAAAA"/></Trigger></Style.Triggers>
+     </Style></Border.Style>
+     <Grid>
+      <TextBox Name="PathBox" Background="Transparent" BorderThickness="0" Foreground="#F3F3F3" Padding="8,0" MaxLength="32767"
+        VerticalContentAlignment="Center" FontSize="13" Template="{StaticResource PathInput}" SelectionBrush="#797979"
+        CaretBrush="#FFFFFF" InputMethod.IsInputMethodEnabled="True" AutomationProperties.Name="{DynamicResource '文件完整路径'}"
+        PreviewKeyDown="InputKey" TextChanged="InputChanged" IsUndoEnabled="False" AllowDrop="True"/>
+      <TextBlock Text="{DynamicResource '粘贴路径或拖入文件'}" Foreground="#9A9A9A" FontSize="13" Margin="9,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False">
+       <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/>
+        <Style.Triggers><DataTrigger Binding="{Binding Text,ElementName=PathBox}" Value=""><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers>
+       </Style></TextBlock.Style>
+      </TextBlock>
+     </Grid>
+    </Border>
+    <StackPanel Orientation="Horizontal" Grid.Column="1">
+     <Button Name="PasteOpen" Content="{DynamicResource '粘贴并打开'}" Click="PasteClick" Padding="8,0" Margin="0,0,6,0"
+        ToolTip="{DynamicResource '从剪贴板读取一个本地文件或文件路径'}"/>
+     <Button Name="Browse" Content="{DynamicResource '浏览…'}" Click="BrowseClick" Padding="9,0" Margin="0,0,6,0"/>
+    </StackPanel>
+    <Button Grid.Column="2" Name="LaunchFile" Background="#F1F1F1" Foreground="#111111" Content="{DynamicResource '打开'}" Padding="17,0" Click="OpenClick"/>
+   </Grid>
+   <DockPanel Grid.Row="6">
+    <Button Name="Locate" Content="{DynamicResource '打开所在目录'}" DockPanel.Dock="Right" Padding="10,0" FontSize="12" Height="26" Click="LocateClick"
+     Margin="6,0,0,0" ToolTip="{DynamicResource '在资源管理器中选中文件。路径留空时可以先选文件。'}"/>
+    <TextBlock Name="Status" Text="{DynamicResource '使用 Windows 默认应用打开本地文件。'}" FontSize="12" Foreground="#B2B2B2"
+     VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+   </DockPanel>
+  </Grid>
+ </Border>
+</UserControl>

@@ -1,0 +1,13 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+    <Product>Chat File Finder</Product>
+    <Version>2.8.0-preview.1</Version>
+    <PackageLicenseExpression>MPL-2.0</PackageLicenseExpression>
+    <Company>Chat File Finder contributors</Company>
+  </PropertyGroup>
+</Project>

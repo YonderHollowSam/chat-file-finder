@@ -1,0 +1,45 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<Window x:Class="CodexLaunch.Updates" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="{DynamicResource '对话文件助手 · 版本与更新'}" Icon="{StaticResource AppIcon}"
+ Width="510" SizeToContent="Height" ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen"
+ FontFamily="Microsoft YaHei UI" FontSize="13" Background="#101010" Foreground="#F4F4F4" UseLayoutRounding="True">
+ <ScrollViewer Name="Viewport" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+ <StackPanel Margin="24,22">
+  <DockPanel>
+   <Button Name="LicenseButton" Content="{DynamicResource '许可与源码'}" DockPanel.Dock="Right" Padding="11,5" Click="LicenseClick"/>
+   <Image Source="{StaticResource AppIcon}" Width="30" Height="30" Margin="0,0,10,0"/>
+   <TextBlock FontSize="19" FontWeight="SemiBold" Text="{DynamicResource '版本与更新'}" VerticalAlignment="Center"/>
+  </DockPanel>
+  <Border Background="#1D1D1D" CornerRadius="10" BorderBrush="#383838" BorderThickness="1" Padding="16" Margin="0,20,0,14">
+   <StackPanel>
+    <DockPanel>
+     <TextBlock Text="{DynamicResource 'Codex 桌面版'}" FontWeight="SemiBold"/>
+     <TextBlock Name="Installed" HorizontalAlignment="Right" Foreground="#CDCDCD"/>
+    </DockPanel>
+    <TextBlock Name="Compatible" Margin="0,7,0,0" TextWrapping="Wrap"/>
+    <Border Height="1" Background="#373737" Margin="0,15"/>
+    <DockPanel>
+     <TextBlock Text="{DynamicResource '对话文件助手'}" FontWeight="SemiBold"/>
+     <TextBlock Name="LocalVersion" HorizontalAlignment="Right" Foreground="#CDCDCD"/>
+    </DockPanel>
+    <TextBlock Name="Available" Margin="0,7,0,0" TextWrapping="Wrap"/>
+    <TextBlock Name="CatalogInfo" Style="{StaticResource Small}" Margin="0,6,0,0"/>
+    <Border Height="1" Background="#373737" Margin="0,14"/>
+    <TextBlock Name="Origin" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+    <TextBlock Name="NextCheck" Style="{StaticResource Small}" Margin="0,4,0,0"/>
+   </StackPanel>
+  </Border>
+  <CheckBox Name="Automatic" Content="{DynamicResource '启动时和每 6 小时自动检查'}" Click="Preference" Margin="0,4,0,8"/>
+  <CheckBox Name="Online" Content="{DynamicResource '允许联网检查已签名的更新'}" Click="Preference" Margin="0,3,0,9"/>
+  <TextBlock Name="Policy" TextWrapping="Wrap" Style="{StaticResource Small}" Margin="0,0,0,14" LineHeight="19"/>
+  <Border Name="Transfer" Visibility="Collapsed" HorizontalAlignment="Left" Height="4" CornerRadius="2" Background="#E8E8E8" Margin="0,0,0,10"/>
+  <TextBlock Name="Notice" TextWrapping="Wrap" Margin="0,0,0,14"/>
+  <DockPanel>
+   <Button Content="{DynamicResource '关闭'}" DockPanel.Dock="Left" Click="Dismiss"/>
+   <Button Name="Apply" Content="{DynamicResource '更新并重启助手'}" DockPanel.Dock="Right" Click="InstallClick" Margin="8,0,0,0" Background="#EFEFEF" Foreground="#121212"/>
+   <Button Name="CancelAction" Content="{DynamicResource '取消'}" Click="CancelClick" HorizontalAlignment="Right" Visibility="Collapsed"/>
+   <Button Name="Refresh" Content="{DynamicResource '检查更新'}" HorizontalAlignment="Right" Click="CheckClick"/>
+  </DockPanel>
+ </StackPanel>
+ </ScrollViewer>
+</Window>

@@ -1,0 +1,13 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>ChatFileFinder.Portable</AssemblyName>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Core"/>
+    <InternalsVisibleTo Include="ChatFileFinder"/>
+    <InternalsVisibleTo Include="Tests"/>
+    <InternalsVisibleTo Include="PortableChecks"/>
+  </ItemGroup>
+</Project>

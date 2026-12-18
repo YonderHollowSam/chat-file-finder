@@ -1,0 +1,19 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<Window x:Class="WatchDesktop.MiniWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="{DynamicResource '模型监测'}" Icon="{StaticResource AppIcon}" Width="356" Height="151" MinWidth="356" WindowStyle="None" ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True" WindowStartupLocation="CenterScreen"
+ Background="#151515" Foreground="{StaticResource Ink}" FontFamily="Microsoft YaHei UI" FontSize="12" UseLayoutRounding="True">
+ <Border BorderBrush="#555555" BorderThickness="1" Padding="12,10" MouseLeftButtonDown="Drag">
+  <StackPanel>
+   <DockPanel>
+    <Button DockPanel.Dock="Right" Padding="8,3" Click="Tray" Content="×" ToolTip="{DynamicResource '收起到托盘'}"/>
+    <Button DockPanel.Dock="Right" Padding="8,3" Click="Expand" Content="{DynamicResource '展开'}" Margin="0,0,5,0"/>
+    <Button DockPanel.Dock="Right" Padding="8,3" Click="Usage" Content="{DynamicResource '用量'}" Margin="0,0,5,0"/>
+    <TextBlock Name="Project" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="#CECECE"/>
+   </DockPanel>
+   <TextBlock Name="Models" FontSize="16" FontWeight="SemiBold" Margin="0,9,0,4" TextTrimming="CharacterEllipsis"/>
+   <TextBlock Name="EvidenceLine" TextTrimming="CharacterEllipsis" Foreground="#BCBCBC"/>
+   <Border Height="1" Background="#393939" Margin="0,10"/>
+   <TextBlock Name="Stats" TextTrimming="CharacterEllipsis"/>
+  </StackPanel>
+ </Border>
+</Window>

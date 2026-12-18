@@ -1,0 +1,100 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<Window x:Class="WatchDesktop.UsageWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="{DynamicResource '用量与调用时间轴'}" Icon="{StaticResource AppIcon}" Width="1080" Height="700" MinWidth="935" MinHeight="540" Background="#101010" Foreground="{StaticResource Ink}" FontFamily="Microsoft YaHei UI" FontSize="13" WindowStartupLocation="CenterScreen" UseLayoutRounding="True">
+ <Window.Resources>
+  <Style TargetType="ProgressBar">
+   <Setter Property="Height" Value="5"/><Setter Property="Template"><Setter.Value>
+    <ControlTemplate TargetType="ProgressBar"><Grid x:Name="PART_Track" Background="#414141">
+     <Border x:Name="PART_Indicator" HorizontalAlignment="Left" Background="#EDEDED"/>
+    </Grid></ControlTemplate>
+   </Setter.Value></Setter>
+  </Style>
+ </Window.Resources>
+ <DockPanel Margin="18,15">
+  <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+   <Button DockPanel.Dock="Right" Name="Refresh" Click="RefreshClick" Content="{DynamicResource '刷新额度'}"/>
+   <Button DockPanel.Dock="Right" Name="Scan" Click="ScanClick" Content="{DynamicResource '补扫近 7 天'}" Margin="8,0"/>
+   <TextBlock Text="{DynamicResource '用量分析'}" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center"/>
+   <TextBlock Name="Stamp" Style="{StaticResource Small}" Margin="15,0,0,0" VerticalAlignment="Center"/>
+  </DockPanel>
+  <UniformGrid DockPanel.Dock="Top" Columns="5" Margin="-4,0"><Border Background="#202020" CornerRadius="8" Margin="4,0"><StackPanel Margin="13,12">
+<TextBlock Text="{DynamicResource '5 小时剩余'}" Style="{StaticResource Small}"/>
+<TextBlock Name="FiveVal" FontSize="20" FontWeight="SemiBold" Margin="0,4" TextTrimming="CharacterEllipsis"/>
+<ProgressBar Name="FiveBar" Margin="0,2,0,5"/>
+<TextBlock Name="FiveDetail" Style="{StaticResource Small}" TextTrimming="CharacterEllipsis"/>
+</StackPanel></Border>
+<Border Background="#202020" CornerRadius="8" Margin="4,0"><StackPanel Margin="13,12">
+<TextBlock Text="{DynamicResource '7 天剩余'}" Style="{StaticResource Small}"/>
+<TextBlock Name="WeekVal" FontSize="20" FontWeight="SemiBold" Margin="0,4" TextTrimming="CharacterEllipsis"/>
+<ProgressBar Name="WeekBar" Margin="0,2,0,5"/>
+<TextBlock Name="WeekDetail" Style="{StaticResource Small}" TextTrimming="CharacterEllipsis"/>
+</StackPanel></Border>
+<Border Background="#202020" CornerRadius="8" Margin="4,0"><StackPanel Margin="13,12">
+<TextBlock Text="{DynamicResource '输入含缓存'}" Style="{StaticResource Small}"/>
+<TextBlock Name="InVal" FontSize="20" FontWeight="SemiBold" Margin="0,4" TextTrimming="CharacterEllipsis"/>
+
+<TextBlock Name="InDetail" Style="{StaticResource Small}" TextTrimming="CharacterEllipsis"/>
+</StackPanel></Border>
+<Border Background="#202020" CornerRadius="8" Margin="4,0"><StackPanel Margin="13,12">
+<TextBlock Text="{DynamicResource '输出含推理'}" Style="{StaticResource Small}"/>
+<TextBlock Name="OutVal" FontSize="20" FontWeight="SemiBold" Margin="0,4" TextTrimming="CharacterEllipsis"/>
+
+<TextBlock Name="OutDetail" Style="{StaticResource Small}" TextTrimming="CharacterEllipsis"/>
+</StackPanel></Border>
+<Border Background="#202020" CornerRadius="8" Margin="4,0"><StackPanel Margin="13,12">
+<TextBlock Text="{DynamicResource '已读范围合计'}" Style="{StaticResource Small}"/>
+<TextBlock Name="SumVal" FontSize="20" FontWeight="SemiBold" Margin="0,4" TextTrimming="CharacterEllipsis"/>
+
+<TextBlock Name="SumDetail" Style="{StaticResource Small}" TextTrimming="CharacterEllipsis"/>
+</StackPanel></Border></UniformGrid>
+  <DockPanel DockPanel.Dock="Top" Margin="0,14,0,10">
+   <ComboBox Name="Range" Width="138" MinHeight="31" Padding="8,4" Margin="0,0,8,0" SelectedIndex="0" SelectionChanged="FilterChanged"><ComboBoxItem Content="{DynamicResource '今日'}"/><ComboBoxItem Content="{DynamicResource '近 7 天'}"/><ComboBoxItem Content="{DynamicResource '本次实时'}"/><ComboBoxItem Content="{DynamicResource '已读全部'}"/></ComboBox>
+   <ComboBox Name="Scope" Width="143" MinHeight="31" Padding="8,4" Margin="0,0,8,0" SelectedIndex="0" SelectionChanged="FilterChanged"><ComboBoxItem Content="{DynamicResource '全部线程'}"/><ComboBoxItem x:Name="ProjectOption" Content="{DynamicResource '当前项目'}"/><ComboBoxItem x:Name="ThreadOption" Content="{DynamicResource '当前线程'}"/><ComboBoxItem Content="{DynamicResource '仅主任务'}"/></ComboBox>
+   <ComboBox Name="Group" Width="135" MinHeight="31" Padding="8,4" Margin="0,0,8,0" SelectedIndex="0" SelectionChanged="FilterChanged"><ComboBoxItem Content="{DynamicResource '按项目'}"/><ComboBoxItem Content="{DynamicResource '按模型'}"/><ComboBoxItem Content="{DynamicResource '按线程'}"/></ComboBox>
+   <CheckBox DockPanel.Dock="Right" Name="Diff" Content="{DynamicResource '仅显示差异'}" Click="FilterChanged" Margin="12,0,0,0"/>
+   <Grid>
+    <TextBox Name="Query" TextChanged="FilterChanged" Foreground="White" Background="#222222" BorderBrush="#444444" CaretBrush="White" Padding="8,4" VerticalContentAlignment="Center" MaxLength="120"/>
+    <TextBlock Name="Hint" Text="{DynamicResource '按项目、模型或线程搜索'}" IsHitTestVisible="False" Style="{StaticResource Small}" VerticalAlignment="Center" Margin="10,0"/>
+   </Grid>
+  </DockPanel>
+  <StackPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+   <TextBlock Name="Status" TextWrapping="Wrap"/>
+   <TextBlock Name="Coverage" Style="{StaticResource Small}" Margin="0,4,0,0" TextWrapping="Wrap"/>
+   <TextBlock Text="{DynamicResource '读取本机用量记录，不代表完整账单。缓存属于输入，推理属于输出。'}" Style="{StaticResource Small}" Margin="0,3,0,0"/>
+  </StackPanel>
+  <TabControl Name="Tabs" Background="#161616" BorderBrush="#383838" Padding="0">
+   <TabItem Header="{DynamicResource '用量分布'}"><DataGrid ClipboardCopyMode="None" Name="Totals" HeadersVisibility="Column" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#303030" SelectionMode="Single" IsReadOnly="True" Background="#161616" BorderThickness="0" RowHeight="33" ColumnHeaderHeight="32" AutoGenerateColumns="False" CanUserAddRows="False"><DataGrid.Columns>
+<DataGridTextColumn Header="名称" Binding="{Binding Name}" Width="2*"/>
+<DataGridTextColumn Header="记录数" Binding="{Binding N}" Width="78"/>
+<DataGridTextColumn Header="输入" Binding="{Binding Input}" Width="*"/>
+<DataGridTextColumn Header="缓存命中" Binding="{Binding Cache}" Width="*"/>
+<DataGridTextColumn Header="输出" Binding="{Binding Output}" Width="*"/>
+<DataGridTextColumn Header="推理" Binding="{Binding Reason}" Width="*"/>
+<DataGridTextColumn Header="总量" Binding="{Binding Amount}" Width="*"/><DataGridTemplateColumn Header="占比" Width="135"><DataGridTemplateColumn.CellTemplate><DataTemplate>
+    <DockPanel Margin="6,0"><TextBlock DockPanel.Dock="Right" Text="{Binding Percent}" Width="55" TextAlignment="Right" VerticalAlignment="Center"/><ProgressBar Value="{Binding Share,Mode=OneWay}" VerticalAlignment="Center"/></DockPanel>
+   </DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+</DataGrid.Columns></DataGrid></TabItem>
+   <TabItem Name="HistoryTab" Header="{DynamicResource '调用时间轴'}"><DataGrid ClipboardCopyMode="None" Name="Timeline" HeadersVisibility="Column" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#303030" SelectionMode="Single" IsReadOnly="True" Background="#161616" BorderThickness="0" RowHeight="33" ColumnHeaderHeight="32" AutoGenerateColumns="False" CanUserAddRows="False"><DataGrid.Columns>
+<DataGridTextColumn Header="时间" Binding="{Binding Clock}" Width="129"/>
+<DataGridTextColumn Header="项目" Binding="{Binding Project}" Width="115"/>
+<DataGridTextColumn Header="线程" Binding="{Binding Thread}" Width="92"/>
+<DataGridTextColumn Header="请求模型" Binding="{Binding Model}" Width="133"/>
+<DataGridTextColumn x:Name="ModelColumn" Header="响应标识" Binding="{Binding Reported}" Width="143"/>
+<DataGridTextColumn x:Name="StateColumn" Header="状态" Binding="{Binding State}" Width="165"/>
+<DataGridTextColumn Header="总量" Binding="{Binding Amount}" Width="102"/>
+<DataGridTextColumn x:Name="HeaderColumn" Header="事件模型头" Binding="{Binding Header}" Width="146"/>
+<DataGridTextColumn x:Name="CreatedColumn" Header="正文 · 创建" Binding="{Binding Created}" Width="143"/>
+<DataGridTextColumn x:Name="CompletedColumn" Header="正文 · 完成" Binding="{Binding Completed}" Width="143"/>
+<DataGridTextColumn Header="来源" Binding="{Binding Source}" Width="170"/>
+<DataGridTextColumn Header="响应 ID 尾号" Binding="{Binding Response}" Width="120"/>
+<DataGridTextColumn x:Name="EffortColumn" Header="推理强度" Binding="{Binding Original.Effort}" Width="85"/>
+<DataGridTextColumn Header="线程类型" Binding="{Binding Role}" Width="110"/>
+<DataGridTextColumn Header="历史/实时" Binding="{Binding Origin}" Width="90"/>
+<DataGridTextColumn Header="输入" Binding="{Binding InputCount}" Width="103" Visibility="Collapsed" x:Name="InColumn"/>
+<DataGridTextColumn Header="缓存命中" Binding="{Binding CachedCount}" Width="114" Visibility="Collapsed" x:Name="CacheColumn"/>
+<DataGridTextColumn Header="输出" Binding="{Binding OutputCount}" Width="100" Visibility="Collapsed" x:Name="OutColumn"/>
+<DataGridTextColumn Header="推理" Binding="{Binding ReasonCount}" Width="100" Visibility="Collapsed" x:Name="ReasonColumn"/>
+</DataGrid.Columns></DataGrid></TabItem>
+  </TabControl>
+ </DockPanel>
+</Window>

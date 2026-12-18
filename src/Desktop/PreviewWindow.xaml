@@ -1,0 +1,11 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<Window x:Class="CodexLaunch.PreviewWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="{DynamicResource '文件预览'}" Icon="{StaticResource AppIcon}" Width="805" Height="590" MinWidth="470" MinHeight="345" Background="#111111" Foreground="{StaticResource Ink}" FontFamily="Microsoft YaHei UI" FontSize="13" WindowStartupLocation="CenterOwner" UseLayoutRounding="True">
+ <DockPanel Margin="18">
+  <TextBlock Name="Filename" DockPanel.Dock="Top" FontSize="17" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+  <TextBlock Name="Summary" DockPanel.Dock="Top" Style="{StaticResource Small}" Margin="0,6,0,12" Text="{DynamicResource '正在加载预览…'}"/>
+  <Grid Background="#1D1D1D">
+   <Image Name="Picture" Stretch="Uniform" StretchDirection="DownOnly"/>
+   <TextBox Name="Plain" Background="#1D1D1D" BorderThickness="0" Foreground="#F3F3F3" SelectionBrush="#999999" FontFamily="Consolas,Microsoft YaHei UI" FontSize="14" Padding="12" IsReadOnly="True" IsUndoEnabled="False" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Visibility="Collapsed"/>
+  </Grid>
+ </DockPanel>
+</Window>

@@ -1,0 +1,29 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>ChatFileFinder</AssemblyName>
+    <RootNamespace>WatchDesktop</RootNamespace>
+    <StartupObject>WatchDesktop.Entry</StartupObject>
+    <ApplicationIcon>Graphite.ico</ApplicationIcon>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Product>Chat File Finder</Product>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Retain the matching host license and notices even with a preinstalled SDK host. -->
+    <PackageDownload Include="Microsoft.NETCore.App.Host.win-x64" Version="[$(RuntimeFrameworkVersion)]" Condition="'$(PublishSingleFile)' == 'true' And '$(RuntimeFrameworkVersion)' != ''"/>
+    <EmbeddedResource Include="../../LICENSE" LogicalName="Watch.LICENSE"/>
+    <EmbeddedResource Include="$(HelperSourceZip)" Condition="'$(HelperSourceZip)' != ''" LogicalName="Watch.Source.zip"/>
+    <Resource Include="Graphite.png"/>
+    <InternalsVisibleTo Include="Tests"/>
+    <ProjectReference Include="../Core/Core.csproj"/>
+    <Compile Include="../Relay/Program.cs" Link="Relay.cs"/>
+  </ItemGroup>
+</Project>

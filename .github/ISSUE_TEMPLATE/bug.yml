@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: MPL-2.0
+name: 普通问题 / Bug report
+description: 普通问题会公开显示。Public bugs only. Never include secrets or security reports.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        此表单是公开的。安全问题请转到 Security 页面查看私密渠道，未启用时请勿继续提交。
+        This is public. For security issues, see SECURITY.md. Never post credentials, chats, full paths or diagnostic logs.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 隐私确认 / Privacy
+      options:
+        - label: 这是普通问题。我已移除敏感信息。 / This is a non-security issue with sensitive details removed.
+          required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Windows、助手与官方桌面包版本
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: 功能
+      options:
+        - 检查与启动
+        - 监测和归属
+        - 文件访问
+        - 其他
+  - type: textarea
+    id: repro
+    attributes:
+      label: 如何复现
+      description: 请用虚构路径和示例文件名。
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: 预期和实际结果
+    validations:
+      required: true
