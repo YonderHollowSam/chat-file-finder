@@ -26,10 +26,20 @@ try {
     }
     $contents=@{}
     $images=@{
+        'docs/images/usage-zh.png'='13BA98FCBE25D1364BD5042AD7EAFD27F77F3D93F27901367B1E608506777F92'
+        'docs/images/usage-en.png'='FFEED86FABECFE5DCB6E0B11990266A4E47B0043C6C134B106357C417464BF5A'
+        'docs/images/preview-zh.png'='77B54AA91085195F91AE97871713351B42CA42C1752C4C16AF20BDEDFA930701'
+        'docs/images/preview-en.png'='5B2BC48C066F6B0E735A136FA3F4C4D521313EC5BD0BF09CCFF677F037E183CE'
+        'docs/images/labels-zh.png'='D833817E796897556443E4B8A4AE4546A95F6BAE807EAE7AB48C01BECD2D9E86'
+        'docs/images/labels-en.png'='99AD90216B9B935518DE8E027460D8C0E4A5CC8A116930F8DC170E995027108B'
+        'docs/images/float-zh.png'='08F934BB4D50D376DDACF312EB27002F6E2BA820BD517445EF552F8B25AB9F33'
+        'docs/images/float-en.png'='FE2F60F4D2E245AB87E175EAB4DAAE28889554BC3C8E21CA17D552CB120F0BC8'
+        'docs/images/find-zh.png'='A136B7C218A5DCD8748A005F626DBB0528A9C18DA1EC12321BBFB4510D51BC92'
+        'docs/images/find-en.png'='645EBC5F441A1B0DCC6F90299595C4ADF351F8C1485C300B9D43168BBDB11B6B'
         'docs/images/download-en.svg'='78B8BA408AC6701654D1CF1A92D74C10A70226F1514AE68F6E7FEAB999526A8E'
         'docs/images/download.svg'='D802416FA0BB3CED8324086235C80D13AF23035547EADFC32D37A5A699B30BE0'
-        'docs/images/tour-en.gif'='E582C5E44C121D97C9C455E52EBE6782FB9417CD659DFEB557BE11BC67E41BE6'
-        'docs/images/tour.gif'='5BA43577EF58679FEF6122E9AEE7CAD35F5B34EC082D24106BAE73CCD49526BB'
+        'docs/images/tour-en.gif'='27754A20668EE939987391EC5F44224C760EA08E65FD6B3914B0E37868F1BC5D'
+        'docs/images/tour.gif'='8F70A44FC4ABEDFEBE7B448CE51CC1C49D7234F7F2D4682239FBE056309A20DF'
         'src/Desktop/Graphite.ico'='26DAA949389EC6B16E74948150FE8E93F1C7A96B09866247BBE7219E75CE586D'
         'src/Desktop/Graphite.png'='068C2949887295B4147F51815B34A025AC421764401CDAB688F502510167844C'
         'docs/images/launcher.png'='B659221556C8C3C3477C9A16DFF6AF19E12E78C594065CDC67890C6F34ED0409'
@@ -63,7 +73,9 @@ try {
             $problems+="Unexpected path $f"; continue
         }
         $item=Get-Item -Force -LiteralPath $full
-        if ($item.Length -gt 1MB -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)){
+        # Only these two hash-pinned demos may exceed the normal per-file limit.
+        $maxBytes=if ($f -cin @('docs/images/tour.gif','docs/images/tour-en.gif') -and $images.ContainsKey($f)) {6MB} else {1MB}
+        if ($item.Length -gt $maxBytes -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)){
             $problems+="Size or link $f";continue
         }
         $parent=$item.Directory

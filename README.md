@@ -1,15 +1,41 @@
-# <img src="src/Desktop/Graphite.png" width="36" height="36" alt=""> Chat File Finder
+<p align="center"><img src="src/Desktop/Graphite.png" width="58" height="58" alt=""></p>
+<h1 align="center">Chat File Finder</h1>
+<p align="center">Find files in your Codex chats and open their folders in File Explorer.　<a href="docs/README.zh-CN.md">简体中文</a></p>
+<p align="center"><a href="https://github.com/YonderHollowSam/chat-file-finder/releases/download/v2.8.0-preview.1-lite/ChatFileFinder.exe"><img src="docs/images/download-en.svg" width="266" alt="Download for Windows x64"></a></p>
+<p align="center"><a href="https://github.com/YonderHollowSam/chat-file-finder/releases/tag/v2.8.0-preview.1-lite">Unsigned preview</a> · Requires <a href="https://dotnet.microsoft.com/en-us/download/dotnet/10.0">.NET 10 Desktop Runtime x64</a></p>
 
-Find local files in your Codex chats and open their folders in File Explorer. [简体中文](docs/README.zh-CN.md)
+![Find Report.pdf in a saved Codex chat, compare Draft and Final, then open the file from Explorer.](docs/images/tour-en.gif)
 
-[![Download for Windows x64](docs/images/download-en.svg)](https://github.com/YonderHollowSam/chat-file-finder/releases/download/v2.8.0-preview.1-lite/ChatFileFinder.exe)
+[Watch the 32-second demo (MP4)](https://github.com/YonderHollowSam/chat-file-finder/releases/download/v2.8.0-preview.1-lite/Chat-File-Finder-en.mp4) · [Static image](docs/images/find-en.png) · Illustrated example
 
-[Unsigned preview](https://github.com/YonderHollowSam/chat-file-finder/releases/tag/v2.8.0-preview.1-lite) · [.NET 10 Desktop Runtime x64](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
+![Select a supported image or text file and press Space to preview it. Show in folder opens File Explorer.](docs/images/preview-en.png)
+
+![Compare total tokens and share by project. Usage analytics works with model monitoring off.](docs/images/usage-en.png)
+
+![The timeline compares requested and reported model names. A mismatch does not confirm rerouting.](docs/images/labels-en.png)
+
+![Pin a thread in the floating window to keep its model labels and token count visible.](docs/images/float-en.png)
+
+*The images show details of the app with sample data. The ring illustrates the table values.*
+
+## Using the app
+
+<a name="find-a-file"></a>
+
+Type a filename and press **Enter** to search the 12 most recent chats in a project. For an older conversation, choose **Chat files**.
+
+**Moved a file?** Search the project for the same name, then check the path. The app cannot recover deleted files.
+
+**Do I need to restart Codex?** You can search files and review usage while Codex is running. Local totals may be incomplete and should not be used for billing.
+
+**What does it read?** File search reads saved conversations locally. Model monitoring is off by default. Diagnostics can include chats and code. [Privacy and security](SECURITY.md)
 
 <details>
-<summary>Verify the download</summary>
+<summary>Install and verify</summary>
 
-Install the Windows x64 Desktop Runtime if needed. In the download folder, run this in PowerShell.
+If needed, install the [Microsoft .NET 10 Desktop Runtime for Windows x64](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). After verification, double-click ChatFileFinder.exe. Choose **EN** on the home screen to switch to English.
+
+In the download folder, run this in PowerShell.
 
 ```powershell
 (Get-FileHash -Algorithm SHA256 -LiteralPath .\ChatFileFinder.exe).Hash
@@ -20,22 +46,6 @@ The SHA-256 should match this value, ignoring case. If it differs, do not run th
 `59dff2982b5b46475ec12bfe91e1d8b53cc02f4dfa5ac2446000845c92014207`
 
 </details>
-
-![Sample search for Report.pdf in Draft and Final, followed by usage and model labels](docs/images/tour-en.gif)
-
-*Sample data.*
-
-## Find a file
-
-Type part of the filename and press **Enter** to search the project's 12 most recent chats. If two results are named `Report.pdf`, compare their folders before opening one.
-
-Choose **Chat files** to search a specific conversation. If a file has moved, look for the same name in the project. The app cannot restore deleted files.
-
-## Privacy
-
-File search runs locally. You can leave Codex open. You can also check token usage by project. Local totals may be incomplete.
-
-Model monitoring is off by default. Diagnostics can include chats and code. A change in model labels alone doesn't prove rerouting. [Privacy and security](SECURITY.md)
 
 ## Build from source
 

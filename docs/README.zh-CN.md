@@ -1,13 +1,37 @@
-# <img src="../src/Desktop/Graphite.png" width="36" height="36" alt=""> 对话文件助手
+<p align="center"><img src="../src/Desktop/Graphite.png" width="58" height="58" alt=""></p>
+<h1 align="center">对话文件助手</h1>
+<p align="center">从 Codex 对话里找文件，直接打开或查看所在目录。　<a href="../README.md">English</a></p>
+<p align="center"><a href="https://github.com/YonderHollowSam/chat-file-finder/releases/download/v2.8.0-preview.1-lite/ChatFileFinder.exe"><img src="images/download.svg" width="266" alt="下载 Windows x64 版"></a></p>
+<p align="center"><a href="https://github.com/YonderHollowSam/chat-file-finder/releases/tag/v2.8.0-preview.1-lite">未签名预览版</a> · 需要 <a href="https://dotnet.microsoft.com/zh-cn/download/dotnet/10.0">.NET 10 桌面运行时 x64</a></p>
 
-从 Codex 对话里找文件，直接打开或查看所在目录。[English](../README.md)
+![搜索月报，核对 Draft 和 Final 目录，在资源管理器中定位并打开定稿。](images/tour.gif)
 
-[![下载 Windows x64 版](images/download.svg)](https://github.com/YonderHollowSam/chat-file-finder/releases/download/v2.8.0-preview.1-lite/ChatFileFinder.exe)
+[观看 32 秒演示（MP4）](https://github.com/YonderHollowSam/chat-file-finder/releases/download/v2.8.0-preview.1-lite/Chat-File-Finder-zh.mp4) · [查看静态图](images/find-zh.png) · 示例动画
 
-[未签名预览版](https://github.com/YonderHollowSam/chat-file-finder/releases/tag/v2.8.0-preview.1-lite) · 需要 [.NET 10 桌面运行时 x64](https://dotnet.microsoft.com/zh-cn/download/dotnet/10.0)
+![选中支持的图片或文本，按空格预览。点击「在文件夹中查看」定位原件。](images/preview-zh.png)
+
+![按项目查看 Token 总量和占比，关闭模型监测也能使用。](images/usage-zh.png)
+
+![在调用时间轴对照请求和响应的模型标识。仅凭标识差异不能确认改道。](images/labels-zh.png)
+
+![在悬浮窗中固定一个会话，查看模型标识和 Token 用量。](images/float-zh.png)
+
+*以上为界面局部，使用示例数据。圆环根据表中用量绘制。*
+
+## 使用说明
+
+输入文件名，按回车搜索当前项目最近 12 次对话。查更早的文件，点 **从对话选文件**。
+
+**文件移走了怎么办？** 在项目内查找同名文件，核对路径后再打开。已删除的文件无法恢复。[文件查找指南](USAGE.zh-CN.md#文件中心)
+
+**需要重启 Codex 吗？** 查文件和看用量都不需要。用量只统计读到的本地记录，不能用来核对账单。
+
+**会读取哪些内容？** 文件查找在本机读取会话记录。模型监测默认关闭，开启后诊断信息可能包含对话和代码。[隐私与安全](../SECURITY.md)
 
 <details>
-<summary>校验下载文件</summary>
+<summary>安装与校验</summary>
+
+Windows x64 用户如果缺少运行时，请在[微软下载页](https://dotnet.microsoft.com/zh-cn/download/dotnet/10.0)选择 **.NET 桌面运行时 10 → Windows → x64**。校验通过后双击 ChatFileFinder.exe 即可。
 
 在下载目录打开 PowerShell，运行以下命令。
 
@@ -20,22 +44,6 @@
 `59dff2982b5b46475ec12bfe91e1d8b53cc02f4dfa5ac2446000845c92014207`
 
 </details>
-
-![演示如何从 Draft 和 Final 中找到月报，再查看用量和模型标识](images/tour.gif)
-
-*图中为示例数据。*
-
-## 找文件
-
-输入部分文件名，按回车搜索当前项目最近 12 次对话。遇到同名文件，先核对目录再打开。
-
-要查某次对话，点 **从对话选文件**。文件移走了，可以在项目里查找同名文件。助手无法恢复已删除的文件。[使用说明](USAGE.zh-CN.md)
-
-## 隐私
-
-文件搜索在本机完成，无需重启 Codex。也可以按项目查看 Token 用量，统计范围限于读到的本地记录。
-
-模型监测默认关闭。开启后，诊断信息可能包含对话和代码。仅凭模型名称不同，无法判断请求是否改道。[隐私与安全](../SECURITY.md)
 
 ## 从源码运行
 
