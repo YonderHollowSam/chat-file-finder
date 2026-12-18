@@ -16,6 +16,7 @@ docs/images/tour-en.gif
 docs/images/tour.gif
 docs/LICENSING.md
 docs/PREVIEW.md
+docs/README.zh-CN.md
 docs/USAGE.zh-CN.md
 LICENSE
 README.en.md
