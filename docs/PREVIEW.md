@@ -1,6 +1,6 @@
-# 对话文件助手 / Chat File Finder · 2.8.0-preview.1
+# 对话文件助手 / Chat File Finder · 2.8.0-preview.3
 
-**Windows x64 轻量预览版。** 本项目由独立开发者维护，用于检索 Codex 桌面版在本机保存的会话文件，与 OpenAI 没有隶属或背书关系。[下载轻量版 EXE](https://github.com/YonderHollowSam/chat-file-finder/releases/tag/v2.8.0-preview.1-lite)。需要 [.NET 10 桌面运行时 x64](https://dotnet.microsoft.com/zh-cn/download/dotnet/10.0)，无需编译。当前未提供公网更新服务。[私密报告安全漏洞](https://github.com/YonderHollowSam/chat-file-finder/security/advisories/new)。
+**Windows x64 轻量预览版。** 本项目由独立开发者维护，用于检索 Codex 桌面版在本机保存的会话文件，与 OpenAI 没有隶属或背书关系。[下载轻量版 EXE](https://github.com/YonderHollowSam/chat-file-finder/releases/tag/v2.8.0-preview.3-lite)。需要 [.NET 10 桌面运行时 x64](https://dotnet.microsoft.com/zh-cn/download/dotnet/10.0)，无需编译。当前未提供公网更新服务。[私密报告安全漏洞](https://github.com/YonderHollowSam/chat-file-finder/security/advisories/new)。
 
 ## 试用前请确认
 
@@ -14,7 +14,7 @@
 
 ## Before you try the preview
 
-Chat File Finder is an independent Windows x64 project for locating files referenced in local Codex desktop chats. It is not affiliated with or endorsed by OpenAI. The [lightweight EXE](https://github.com/YonderHollowSam/chat-file-finder/releases/tag/v2.8.0-preview.1-lite) requires the [.NET 10 Desktop Runtime for Windows x64](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). There is no hosted update endpoint. [Report vulnerabilities privately](https://github.com/YonderHollowSam/chat-file-finder/security/advisories/new).
+Chat File Finder is an independent Windows x64 project for locating files referenced in local Codex desktop chats. It is not affiliated with or endorsed by OpenAI. The [lightweight EXE](https://github.com/YonderHollowSam/chat-file-finder/releases/tag/v2.8.0-preview.3-lite) requires the [.NET 10 Desktop Runtime for Windows x64](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). There is no hosted update endpoint. [Report vulnerabilities privately](https://github.com/YonderHollowSam/chat-file-finder/security/advisories/new).
 
 - Run `ChatFileFinder.exe` from a new local folder. Windows may warn or block the unsigned EXE. Verify the source and checksums without disabling security protections. The SHA256SUMS.txt file lets you compare the file contents with the published checksum.
 - The new application has separate settings and an independent update channel. Old shortcuts and previous choices do not migrate. Do not apply updates across product channels.

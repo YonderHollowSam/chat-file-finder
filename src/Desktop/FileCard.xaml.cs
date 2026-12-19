@@ -48,7 +48,7 @@ public partial class FileCard:UserControl
     void InputChanged(object sender,TextChangedEventArgs e)
     {
         if(Status==null)return;
-        Status.Text=Ui.T("使用 Windows 默认应用打开本地文件。");
+        Status.Text=Ui.T("可粘贴或拖入本地文件和文件夹。");
         Status.Foreground=Brushes.Silver;
     }
     void InputKey(object sender,KeyEventArgs e)
@@ -60,7 +60,7 @@ public partial class FileCard:UserControl
     {
         PathBox.Text=result.File??"";
         PathBox.CaretIndex=PathBox.Text.Length;
-        Status.Text=result.Error??Ui.T("已交给 Windows 默认应用打开。");
+        Status.Text=result.Error??result.SuccessMessage;
         Status.Foreground=result.Ready?Brushes.Silver:Brushes.White;
         if(result.Ready)Submitted?.Invoke();
     }
@@ -106,7 +106,7 @@ public partial class FileCard:UserControl
             else DirectOpen.Locate(file);
             PathBox.Text=file;
             PathBox.CaretIndex=file.Length;
-            Status.Text=Ui.T("已请求在资源管理器中选中文件。");
+            Status.Text=result.IsDirectory?result.SuccessMessage:Ui.T("已请求在资源管理器中选中文件。");
             Status.Foreground=Brushes.Silver;
         }catch{Status.Text=Ui.T("无法在资源管理器中定位文件。");}
     }

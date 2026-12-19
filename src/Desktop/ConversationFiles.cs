@@ -14,6 +14,10 @@ internal static class ConversationFiles
 {
     // Only destinations from assistant messages / completed file changes are candidates.
     // No execution, no evaluation of commands and no automatic launch.
+    // Desktop deliverables may use a directive instead of a Markdown link.
+    internal static readonly Regex Citation=new(
+        """:codex-file-citation\{[^{}\r\n]{0,1024}?(?<=\{|\s)path\s*=\s*"(?<citation>[^"\r\n]{1,4096})"[^{}\r\n]{0,1024}\}""",
+        RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(120));
     static readonly Regex Parts=new(
         @"\[[^\]\r\n]{0,300}\]\((?<link>(?:[^()\r\n]|\([^()\r\n]{0,512}\))+)\)" +
         @"|\x60(?<code>[^\x60\r\n]{1,2048})\x60" +
@@ -87,13 +91,20 @@ internal static class ConversationFiles
                     }
                     return;
                 }
-                hits[r.File]=new FileHit(r.File,type,when,r.Ready);
+                DateTimeOffset modified=default;
+                if(!r.IsDirectory){
+                    try{modified=File.GetLastWriteTimeUtc(r.File);}
+                    catch(Exception e)when(e is IOException or UnauthorizedAccessException){ /* Keep the reference. */ }
+                }
+                hits[r.File]=new FileHit(r.File,type,when,r.Ready){IsDirectory=r.IsDirectory,Modified=modified};
             }catch(Exception e)when(e is ArgumentException or IOException or NotSupportedException or UnauthorizedAccessException){skipped++;}
         }
         void Extract(string message,DateTimeOffset when)
         {
             if(message.Length==0)return;
             try {
+                foreach(Match m in Citation.Matches(message))
+                    Candidate(m.Groups["citation"].Value,"回复链接",when);
                 foreach(Match m in Parts.Matches(message)) {
                     token.ThrowIfCancellationRequested();
                     if(m.Groups["link"].Success)Candidate(m.Groups["link"].Value,"回复链接",when);
@@ -102,6 +113,10 @@ internal static class ConversationFiles
                 }
                 foreach(var line in message.Split('\n')) {
                     string x=line.Trim().TrimStart('-','*','•',' ').TrimEnd('。','，');
+                    if(x.Length<=4096 && Conversation.Local(Trim(x)) && !Path.HasExtension(x)){
+                        Candidate(x,"回复路径",when);
+                        continue;
+                    }
                     if(x.Length is <3 or >200 || !Path.HasExtension(x) || x.IndexOfAny(Path.GetInvalidFileNameChars())>=0)continue;
                     if(DirectOpen.Supported(x))Candidate(x,"回复文件名",when);
                 }
@@ -165,7 +180,7 @@ internal static class ConversationFiles
             missing.UnionWith(names);
         }
         FileHit Bind(FileHit f)=>f with{ChatId=chat.Id,ChatName=chat.Name};
-        return new(hits.Values.Select(Bind).OrderByDescending(x=>x.Time).ThenBy(x=>x.Filename).ToArray(),partial,missing.Count,skipped+buffer.Dropped){
+        return new(hits.Values.Select(Bind).OrderByDescending(x=>x.Time).ThenBy(x=>x.IsDirectory).ThenByDescending(x=>x.Modified).ThenBy(x=>x.Filename).ToArray(),partial,missing.Count,skipped+buffer.Dropped){
             Missing=absent.Values.Select(Bind).DistinctBy(x=>x.FullPath,StringComparer.OrdinalIgnoreCase).OrderByDescending(x=>x.Time).ToArray()
         };
     }
@@ -185,7 +200,7 @@ internal static class ConversationFiles
             }catch(Exception e)when(e is IOException or UnauthorizedAccessException or JsonException or KeyNotFoundException){skipped++;}
             progress?.Report(++done*100/scope.Length);
         }
-        var sorted=files.OrderByDescending(f=>f.Time).DistinctBy(f=>f.FullPath,StringComparer.OrdinalIgnoreCase).Take(301).ToArray();
+        var sorted=files.OrderByDescending(f=>f.Time).ThenBy(f=>f.IsDirectory).ThenByDescending(f=>f.Modified).DistinctBy(f=>f.FullPath,StringComparer.OrdinalIgnoreCase).Take(301).ToArray();
         return new(sorted.Take(300).ToArray(),partial||sorted.Length>300,0,skipped);
     }
     public static ScanResult Recover(string project,FileHit old,CancellationToken token){

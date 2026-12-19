@@ -66,7 +66,7 @@ public partial class ChatPicker: Window
         public string Label=>Ui.T(Key);
     }
     static readonly string[] sourceKeys=["全部来源","文件变动","回复链接","回复路径","同名候选","找回候选","项目搜索"];
-    static readonly string[] typeKeys=["全部类型","文档","表格","演示","图片","音视频","压缩包","代码与数据","工程文件","其他"];
+    static readonly string[] typeKeys=["全部类型","文档","表格","演示","图片","音视频","压缩包","代码与数据","工程文件","其他","文件夹"];
     bool scanning;
     string? origin;
     ScanResult? last;
@@ -202,8 +202,8 @@ public partial class ChatPicker: Window
         Hint.Text=origin!=null?Ui.T("选择同名候选并核对目录。不会改写对话或自动打开文件。"):
             searchMode?Ui.T("仅显示文件名匹配的候选，请核对目录。"):
             MissingView?Ui.T("文件已不存在。可查找同名候选，不会改写原对话。"):
-            Across?Ui.Pick("当前项目最近 12 个会话中的链接和文件变动。每个会话最多读末尾 4 MiB。",
-                "Links and file changes from the latest 12 chats in this project, up to 4 MiB per chat."):
+            Across?Ui.Pick("最近 12 个会话的交付引用、链接和文件变动。每个会话最多读末尾 4 MiB。",
+                "Citations, links and changes in the latest 12 chats, up to 4 MiB per chat."):
             Ui.T("多条同名记录请先核对目录，双击可打开。");
         if(!searchMode && !Across && !MissingView && result.Missing.Length>0)
             Hint.Text+=Ui.Pick($"  路径失效 {result.Missing.Length} 条。",$"  Missing paths: {result.Missing.Length}.");
@@ -232,7 +232,8 @@ public partial class ChatPicker: Window
         Results.ItemsSource=filtered;
         if(prior!=null && filtered.Contains(prior))Results.SelectedItem=prior;
         int duplicates=filtered.GroupBy(x=>x.Filename,StringComparer.OrdinalIgnoreCase).Count(g=>g.Count()>1);
-        Count.Text=Ui.Pick($"{filtered.Count} 个文件",$"Files: {filtered.Count}")+
+        Count.Text=(filtered.Any(x=>x.IsDirectory)?Ui.Pick($"{filtered.Count} 项",$"Items: {filtered.Count}"):
+            Ui.Pick($"{filtered.Count} 个文件",$"Files: {filtered.Count}"))+
             (duplicates>0?Ui.Pick($"  ·  {duplicates} 组重名",$"  ·  Duplicate names: {duplicates}"):"");
         Empty.Visibility=filtered.Count>0?Visibility.Collapsed:Visibility.Visible;
         Empty.Text=MissingView && hits.Length==0?Ui.Pick("没有可找回的失效路径","No missing file paths"):
@@ -241,10 +242,11 @@ public partial class ChatPicker: Window
     }
     void SetActions()
     {
-        if(Locate==null)return;
+        if(Locate==null || OpenFile==null)return;
         bool missing=Pick?.Missing==true || MissingView;
         SelectedPath.Text=Pick?.FullPath??"";
-        ViewFile.IsEnabled=Pick is {Missing:false} hit && PreviewData.Accepts(hit.FullPath);
+        OpenFile.SetResourceReference(ContentControl.ContentProperty,Pick?.IsDirectory==true?"打开文件夹":"打开文件");
+        ViewFile.IsEnabled=Pick is {Missing:false,IsDirectory:false} hit && PreviewData.Accepts(hit.FullPath);
         ViewFile.Visibility=missing?Visibility.Collapsed:Visibility.Visible;
         Locate.IsEnabled=Pick is {Missing:false};
         Copy.IsEnabled=Pick!=null;
@@ -273,7 +275,7 @@ public partial class ChatPicker: Window
             OpenFile.Visibility=Visibility.Collapsed;
             RecoverFile.Visibility=Visibility.Visible;RecoverFile.IsEnabled=true;
         }
-        Hint.Text=result.Ready?Ui.T("已交给 Windows 默认应用打开。"):result.Error;
+        Hint.Text=result.Ready?result.SuccessMessage:result.Error;
     }
     void ShowFolder(object sender,RoutedEventArgs args)
     {

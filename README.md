@@ -1,8 +1,8 @@
 <p align="center"><img src="src/Desktop/Graphite.png" width="58" height="58" alt=""></p>
 <h1 align="center">Chat File Finder</h1>
 <p align="center">Find files in your Codex chats and open their folders in File Explorer.　<a href="docs/README.zh-CN.md">简体中文</a></p>
-<p align="center"><a href="https://github.com/YonderHollowSam/chat-file-finder/releases/download/v2.8.0-preview.1-lite/ChatFileFinder.exe"><img src="docs/images/download-en.svg" width="266" alt="Download for Windows x64"></a></p>
-<p align="center"><a href="https://github.com/YonderHollowSam/chat-file-finder/releases/tag/v2.8.0-preview.1-lite">Unsigned preview</a> · Requires <a href="https://dotnet.microsoft.com/en-us/download/dotnet/10.0">.NET 10 Desktop Runtime x64</a></p>
+<p align="center"><a href="https://github.com/YonderHollowSam/chat-file-finder/releases/download/v2.8.0-preview.3-lite/ChatFileFinder.exe"><img src="docs/images/download-en.svg" width="266" alt="Download for Windows x64"></a></p>
+<p align="center"><a href="https://github.com/YonderHollowSam/chat-file-finder/releases/tag/v2.8.0-preview.3-lite">Unsigned preview</a> · Requires <a href="https://dotnet.microsoft.com/en-us/download/dotnet/10.0">.NET 10 Desktop Runtime x64</a></p>
 
 ![Find Report.pdf in a saved Codex chat, compare Draft and Final, then open the file from Explorer.](docs/images/tour-en.gif)
 
@@ -24,6 +24,8 @@
 
 Type a filename and press **Enter** to search the 12 most recent chats in a project. For an older conversation, choose **Chat files**.
 
+Word documents linked by Codex appear in search results. Paste or drop a local folder path to open it directly in Explorer.
+
 **Moved a file?** Search the project for the same name, then check the path. The app cannot recover deleted files.
 
 **Do I need to restart Codex?** You can search files and review usage while Codex is running. Local totals may be incomplete and should not be used for billing.
@@ -41,15 +43,15 @@ In the download folder, run this in PowerShell.
 (Get-FileHash -Algorithm SHA256 -LiteralPath .\ChatFileFinder.exe).Hash
 ```
 
-The SHA-256 should match this value, ignoring case. If it differs, do not run the file.
+Compare the result with the checksum file below, ignoring case. If it differs, do not run the file.
 
-`59dff2982b5b46475ec12bfe91e1d8b53cc02f4dfa5ac2446000845c92014207`
+[SHA256SUMS.txt](https://github.com/YonderHollowSam/chat-file-finder/releases/download/v2.8.0-preview.3-lite/SHA256SUMS.txt)
 
 </details>
 
 ## Build from source
 
-Run `./scripts/build.ps1` from the repository root on Windows x64 with PowerShell 7.2+ and the .NET 10 SDK. This build bundles the runtime, so its checksum differs from the lightweight release. [Source for the lightweight EXE](https://github.com/YonderHollowSam/chat-file-finder/tree/v2.8.0-preview.1-lite)
+Run `./scripts/build.ps1` from the repository root on Windows x64 with PowerShell 7.2+ and the .NET 10 SDK. This build bundles the runtime, so its checksum differs from the lightweight release. [Source for the lightweight EXE](https://github.com/YonderHollowSam/chat-file-finder/tree/v2.8.0-preview.3-lite)
 
 Export the matching source from **Updates → License and source**.
 

@@ -79,9 +79,9 @@
      <Grid>
       <TextBox Name="PathBox" Background="Transparent" BorderThickness="0" Foreground="#F3F3F3" Padding="8,0" MaxLength="32767"
         VerticalContentAlignment="Center" FontSize="13" Template="{StaticResource PathInput}" SelectionBrush="#797979"
-        CaretBrush="#FFFFFF" InputMethod.IsInputMethodEnabled="True" AutomationProperties.Name="{DynamicResource '文件完整路径'}"
+        CaretBrush="#FFFFFF" InputMethod.IsInputMethodEnabled="True" AutomationProperties.Name="{DynamicResource '文件或文件夹完整路径'}"
         PreviewKeyDown="InputKey" TextChanged="InputChanged" IsUndoEnabled="False" AllowDrop="True"/>
-      <TextBlock Text="{DynamicResource '粘贴路径或拖入文件'}" Foreground="#9A9A9A" FontSize="13" Margin="9,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False">
+      <TextBlock Text="{DynamicResource '粘贴路径或拖入文件、文件夹'}" Foreground="#9A9A9A" FontSize="13" Margin="9,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False">
        <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/>
         <Style.Triggers><DataTrigger Binding="{Binding Text,ElementName=PathBox}" Value=""><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers>
        </Style></TextBlock.Style>
@@ -90,7 +90,7 @@
     </Border>
     <StackPanel Orientation="Horizontal" Grid.Column="1">
      <Button Name="PasteOpen" Content="{DynamicResource '粘贴并打开'}" Click="PasteClick" Padding="8,0" Margin="0,0,6,0"
-        ToolTip="{DynamicResource '从剪贴板读取一个本地文件或文件路径'}"/>
+        ToolTip="{DynamicResource '从剪贴板读取一个本地文件或文件夹'}"/>
      <Button Name="Browse" Content="{DynamicResource '浏览…'}" Click="BrowseClick" Padding="9,0" Margin="0,0,6,0"/>
     </StackPanel>
     <Button Grid.Column="2" Name="LaunchFile" Background="#F1F1F1" Foreground="#111111" Content="{DynamicResource '打开'}" Padding="17,0" Click="OpenClick"/>
@@ -98,7 +98,7 @@
    <DockPanel Grid.Row="6">
     <Button Name="Locate" Content="{DynamicResource '打开所在目录'}" DockPanel.Dock="Right" Padding="10,0" FontSize="12" Height="26" Click="LocateClick"
      Margin="6,0,0,0" ToolTip="{DynamicResource '在资源管理器中选中文件。路径留空时可以先选文件。'}"/>
-    <TextBlock Name="Status" Text="{DynamicResource '使用 Windows 默认应用打开本地文件。'}" FontSize="12" Foreground="#B2B2B2"
+    <TextBlock Name="Status" Text="{DynamicResource '可粘贴或拖入本地文件和文件夹。'}" FontSize="12" Foreground="#B2B2B2"
      VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
    </DockPanel>
   </Grid>

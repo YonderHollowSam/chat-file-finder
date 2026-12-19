@@ -8,13 +8,15 @@ public sealed record FileHit(string FullPath,string Source,DateTimeOffset Time,b
     public string ChatDisplay=>ChatName=="未命名会话"?Ui.T(ChatName):ChatName;
     public string ShortId=>Identity.Short(ChatId);
     public string ChatLabel=>ChatId==""?"—":ChatDisplay+" · "+ShortId;
+    public DateTimeOffset Modified {get;init;}
+    public bool IsDirectory {get;init;}
     public bool Missing {get;init;}
     public string Filename=>Path.GetFileName(FullPath);
     public string Location=>Path.GetDirectoryName(FullPath)??"";
     public string Stamp=>Time==default?"—":Time.ToLocalTime().ToString("MM-dd HH:mm");
     public string Action=>Ui.T(Missing?"路径失效":Allowed?"可打开":"仅定位");
     public string SourceLabel=>Ui.T(Source);
-    public string Group=>Path.GetExtension(FullPath).ToLowerInvariant() switch {
+    public string Group=>IsDirectory?"文件夹":Path.GetExtension(FullPath).ToLowerInvariant() switch {
         ".pdf" or ".doc" or ".docx" or ".odt" or ".docm" or ".dotx" or ".rtf" or ".wps" or ".txt" or ".md" or ".markdown" or ".tex" or ".epub" or ".xps" or ".ofd" => "文档",
         ".xlsx" or ".xls" or ".xlsm" or ".xlsb" or ".csv" or ".tsv" or ".ods" or ".et" => "表格",
         ".ppt" or ".pptx" or ".pptm" or ".pps" or ".ppsx" or ".odp" or ".potx" or ".dps" => "演示",
@@ -49,7 +51,7 @@ public static class FileQuery
         return order switch {
             1=>filtered.OrderBy(x=>x.Filename,StringComparer.OrdinalIgnoreCase).ToList(),
             2=>filtered.OrderBy(x=>x.GroupLabel).ThenBy(x=>x.Filename).ToList(),
-            _=>filtered.OrderByDescending(x=>x.Time).ToList()
+            _=>filtered.OrderByDescending(x=>x.Time).ThenBy(x=>x.IsDirectory).ThenByDescending(x=>x.Modified).ToList()
         };
     }
 }

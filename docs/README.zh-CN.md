@@ -1,8 +1,8 @@
 <p align="center"><img src="../src/Desktop/Graphite.png" width="58" height="58" alt=""></p>
 <h1 align="center">对话文件助手</h1>
 <p align="center">从 Codex 对话里找文件，直接打开或查看所在目录。　<a href="../README.md">English</a></p>
-<p align="center"><a href="https://github.com/YonderHollowSam/chat-file-finder/releases/download/v2.8.0-preview.1-lite/ChatFileFinder.exe"><img src="images/download.svg" width="266" alt="下载 Windows x64 版"></a></p>
-<p align="center"><a href="https://github.com/YonderHollowSam/chat-file-finder/releases/tag/v2.8.0-preview.1-lite">未签名预览版</a> · 需要 <a href="https://dotnet.microsoft.com/zh-cn/download/dotnet/10.0">.NET 10 桌面运行时 x64</a></p>
+<p align="center"><a href="https://github.com/YonderHollowSam/chat-file-finder/releases/download/v2.8.0-preview.3-lite/ChatFileFinder.exe"><img src="images/download.svg" width="266" alt="下载 Windows x64 版"></a></p>
+<p align="center"><a href="https://github.com/YonderHollowSam/chat-file-finder/releases/tag/v2.8.0-preview.3-lite">未签名预览版</a> · 需要 <a href="https://dotnet.microsoft.com/zh-cn/download/dotnet/10.0">.NET 10 桌面运行时 x64</a></p>
 
 ![搜索月报，核对 Draft 和 Final 目录，在资源管理器中定位并打开定稿。](images/tour.gif)
 
@@ -39,15 +39,15 @@ Windows x64 用户如果缺少运行时，请在[微软下载页](https://dotnet
 (Get-FileHash -Algorithm SHA256 -LiteralPath .\ChatFileFinder.exe).Hash
 ```
 
-对照下面的 SHA-256，字母大小写可忽略。结果不同请勿运行。
+对照下面校验文件中的 SHA-256，字母大小写可忽略。结果不同请勿运行。
 
-`59dff2982b5b46475ec12bfe91e1d8b53cc02f4dfa5ac2446000845c92014207`
+[SHA256SUMS.txt](https://github.com/YonderHollowSam/chat-file-finder/releases/download/v2.8.0-preview.3-lite/SHA256SUMS.txt)
 
 </details>
 
 ## 从源码运行
 
-在 Windows x64 上安装 PowerShell 7.2+ 和 .NET 10 SDK，从仓库根目录运行 `./scripts/build.ps1`。本地构建包含运行时，校验值与轻量版不同。[轻量版对应源码](https://github.com/YonderHollowSam/chat-file-finder/tree/v2.8.0-preview.1-lite)
+在 Windows x64 上安装 PowerShell 7.2+ 和 .NET 10 SDK，从仓库根目录运行 `./scripts/build.ps1`。本地构建包含运行时，校验值与轻量版不同。[轻量版对应源码](https://github.com/YonderHollowSam/chat-file-finder/tree/v2.8.0-preview.3-lite)
 
 打开 **版本与更新 → 许可与源码** 可导出对应版本的源码。
 

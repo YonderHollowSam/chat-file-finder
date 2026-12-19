@@ -77,7 +77,7 @@ static class Program
             Assert(DirectOpen.Resolve(x) is {Ready:true} a && a.File==path,"resolve exact path");
         Assert(DirectOpen.Resolve(second).File==second && !DirectOpen.Resolve(Path.GetFileName(path)).Ready,
             "do not guess same filename across projects");
-        foreach(string x in new[]{"",tmp,program,"https://invalid.example/file.pdf",@"\\server\share\doc.pdf",
+        foreach(string x in new[]{"",program,"https://invalid.example/file.pdf",@"\\server\share\doc.pdf",
             "file://server/share/doc.pdf",path+":ads",path+"%3Aother",path+"\n"+second,path+".unknown",path+"*"})
             Assert(!DirectOpen.Resolve(x).Ready,"reject invalid or unsafe file");
         foreach(string ext in new[]{".lnk",".ps1",".cmd",".url",".bat",".vbs"}){
@@ -86,6 +86,18 @@ static class Program
         }
         Assert(!LocalPath.DrivePath("C:\\sample\\file.txt:other") && !LocalPath.DrivePath("C:\\sample\\file\u202Etxt.pdf"),"reject alternate streams and direction overrides");
         Assert(!LocalPath.DirectoryAllowed(@"\\server\share") && !LocalPath.DirectoryAllowed("relative"),"reject network and relative folders before lookup");
+        string folder=Path.GetDirectoryName(second)!;
+        var directoryLink="[folder](<"+folder.Replace('\\','/')+">)";
+        foreach(var raw in new[]{folder,folder+"\\",directoryLink,new Uri(folder).AbsoluteUri,
+            folder.Replace(" ","%20"),"\""+folder+"\""}){
+            Assert(DirectOpen.Resolve(raw) is {Ready:true,IsDirectory:true} found && found.File==folder,"local folder path");
+        }
+        var openFolder=DirectOpen.Explorer(folder,true);
+        Assert(!openFolder.UseShellExecute && openFolder.ArgumentList.SequenceEqual([folder]) &&
+            Path.GetFileName(openFolder.FileName)=="explorer.exe","folder uses Explorer with a single argument");
+        Assert(DirectOpen.Explorer(path,false).Arguments.StartsWith("/select,"),"file reveal keeps select behavior");
+        Assert(!DirectOpen.Resolve(folder+":stream").Ready && !DirectOpen.Resolve(@"\\server\folder").Ready &&
+            !DirectOpen.Resolve("file://server/folder/").Ready,"folder rejects ADS and network");
         var input=new DataObject(DataFormats.FileDrop,new[]{path});
         Assert(DirectOpen.ReadDrop(input)==path,"one copied file");
         Assert(DirectOpen.ReadDrop(new DataObject(DataFormats.FileDrop,new[]{path,second}))==null,"no batch");
@@ -131,6 +143,13 @@ static class Program
         inner.OpenInShell=p=>opened++;
         inner.OpenPath(path);
         Assert(opened==2 && !window.IsVisible && launcher.IsVisible,"close only the quick window");
+        string? openedFolder=null;
+        card.OpenInShell=p=>openedFolder=p;
+        card.PathBox.Text=directoryLink;Click(card.LaunchFile);
+        Assert(openedFolder==folder && card.Status.Text.Contains("文件夹"),"open folder via file card");
+        card.LocateInShell=locations.Add;Click(card.Locate);
+        Assert(locations.Last()==folder && card.Status.Text.Contains("文件夹"),"folder locate via file card");
+        card.LocateInShell=null;
         card.PathBox.Text="";card.OpenInShell=null;
     }
     sealed class StopScan(CancellationTokenSource source):IProgress<int> {
@@ -170,6 +189,24 @@ static class Program
         Assert(r.Hits.Count(x=>x.Source=="同名候选")==2 && r.Hits.Any(x=>x.FullPath==one) && r.Hits.Any(x=>x.FullPath==two),"ambiguous filenames clearly separated");
         Assert(!r.Hits.Any(x=>x.FullPath==ignored),"ignore user, tool, remote and other thread paths");
         Assert(ConversationFiles.Search(project,null,"结果",default).Hits.Length==2,"project-only search");
+        var word1=Make("交付 目录/01_月报.docx");
+        var word2=Make("交付 目录/04_报告(终稿).docx");
+        File.SetLastWriteTimeUtc(word1,DateTime.UtcNow.AddMinutes(-5));
+        var folder=Path.GetDirectoryName(word2)!;
+        string Cite(string file)=>":codex-file-citation{path=\""+file.Replace('\\','/')+"\" purpose=\"output\"}";
+        var delivery="[目录](<"+folder.Replace('\\','/')+">)\n"+Cite(word1)+"\n"+Cite(word2);
+        var proof=Path.Combine(tmp,"delivery.jsonl");
+        File.WriteAllLines(proof,[header,Message("user",Cite(ignored)),Message("assistant",delivery),
+            Row("event_msg",new{type="task_complete",last_agent_message=delivery})]);
+        var sample=chat with {Rollout=proof};
+        Assert(DirectOpen.Resolve(Cite(word2)).File==word2,"paste a desktop citation");
+        foreach(var batch in new[]{ConversationFiles.Read(sample,false,default),ConversationFiles.Read(sample,true,default),
+                ConversationFiles.RecentFiles([sample],project,default)}){
+            Assert(batch.Hits.Length==3 && batch.Hits[0].FullPath==word2 &&
+                batch.Hits.Count(x=>x.Group=="文档" && x.Allowed)==2,"Word citations deduplicated and sorted by modification for tied replies");
+            Assert(batch.Hits.Single(x=>x.IsDirectory) is {Allowed:true,Group:"文件夹"} folderHit &&
+                folderHit.FullPath==folder && !batch.Missing.Any(),"folder links preserved without auto opening");
+        }
         var mismatch=false;
         try {ConversationFiles.Read(chat with{Id="wrong"},false,default);}catch(IOException){mismatch=true;}
         Assert(mismatch,"verify thread id");
