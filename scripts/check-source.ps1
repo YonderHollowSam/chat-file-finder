@@ -26,6 +26,26 @@ try {
     }
     $contents=@{}
     $images=@{
+        'docs/images/1-search-en.png'='588D4DB7A98138121759A4602AC061934B4729F43082B32183718A2D5214B215'
+        'docs/images/2-preview-en.png'='F09AD7BCB6376CDA78765FE5A5AA31E6491D52206716F7AB82D8C519099C9709'
+        'docs/images/3-trace-en.png'='17225226B8149CB1C4A00F96095FB1BE61E7907AD8B54357A5B68BCFC760DDCA'
+        'docs/images/4-compare-en.png'='8E71E03CA6705291BFA7CC3C67B6E4CA708BB23AF0B5B9DE0855434266409F58'
+        'docs/images/5-tasks-en.png'='0ECE64BBF331452B175A0E75FB1564FB090C5E03D810D2333AC6DBC2604BE150'
+        'docs/images/6-pack-en.png'='7939C9DDB9CAF0832A9CC46089BB737F09A4E18753ED976E85620D80BF04A832'
+        'docs/images/7-trends-en.png'='ACDDFB30E0DB69D0A27B21EAD6282B53BB041A6F7A6DC0F06B20DD707BCD3193'
+        'docs/images/8-quota-en.png'='84A7F850070CE18912C47A450A9452F3E2600593AAF13BDFE67533E9B8849FC1'
+        'docs/images/overview-en.gif'='56EF8B5050E3AADC28B208B4E532524F915052ED38D482D09A76B6A8F23AEF68'
+        'docs/images/share-en.png'='6FD241638D67D770F9B2A417AC708C7F22E5C176D4FD6D7622DD8DA4E17D5D0B'
+        'docs/images/1-search-zh.png'='0669950D8EA0C5EE1AA4B524F1B45878D690CEE065DA20564276A7B9B334C349'
+        'docs/images/2-preview-zh.png'='F4DEC1D3EE9AF218ADD589E5072535374A5329B76D9C7D86768D5CADA56A597E'
+        'docs/images/3-trace-zh.png'='BE4D3C06664CD2E8F7101CB34AD698C8E80C0D3F9CFD7CDCB90A199B41BCD6FD'
+        'docs/images/4-compare-zh.png'='A66BD96FDCB7179D246C172486A4FD4495C4D39D5D6E70663266112F02DA3B52'
+        'docs/images/5-tasks-zh.png'='CC838CF23CDF3EFA63A3CF647B92C7AE9500510490D4ACAA79BA47945346CE31'
+        'docs/images/6-pack-zh.png'='BD044B0D1F9EE657CA89B87077CE1B18F4409D21AD0F31C54758EBF2D1E38898'
+        'docs/images/7-trends-zh.png'='3326A70411B77D9E804B4B7C669A522E5FD634AECA47096A42CFF7779DCAEFAB'
+        'docs/images/8-quota-zh.png'='E87A9AED850870A6DDF67D12E561AF3144C7A49DB3EFA9AC76EC165F5C4565E8'
+        'docs/images/overview-zh.gif'='1C1492E967CC1B7F567A37A4D747959733C9FC1E1BA825ED61B78CDFF7297EDE'
+        'docs/images/share-zh.png'='5B3B60FFCAFCAF9C585B1D45BC02E653C1DCC062B9069F1CC4959D3A37B6FBAD'
         'docs/images/usage-zh.png'='13BA98FCBE25D1364BD5042AD7EAFD27F77F3D93F27901367B1E608506777F92'
         'docs/images/usage-en.png'='FFEED86FABECFE5DCB6E0B11990266A4E47B0043C6C134B106357C417464BF5A'
         'docs/images/preview-zh.png'='77B54AA91085195F91AE97871713351B42CA42C1752C4C16AF20BDEDFA930701'
@@ -73,8 +93,8 @@ try {
             $problems+="Unexpected path $f"; continue
         }
         $item=Get-Item -Force -LiteralPath $full
-        # Only these two hash-pinned demos may exceed the normal per-file limit.
-        $maxBytes=if ($f -cin @('docs/images/tour.gif','docs/images/tour-en.gif') -and $images.ContainsKey($f)) {6MB} else {1MB}
+        # Only these four hash-pinned demos may exceed the normal per-file limit.
+        $maxBytes=if ($f -cin @('docs/images/tour.gif','docs/images/tour-en.gif','docs/images/overview-en.gif','docs/images/overview-zh.gif') -and $images.ContainsKey($f)) {6MB} else {1MB}
         if ($item.Length -gt $maxBytes -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)){
             $problems+="Size or link $f";continue
         }

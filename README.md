@@ -1,46 +1,94 @@
 <p align="center"><img src="src/Desktop/Graphite.png" width="58" height="58" alt=""></p>
 <h1 align="center">Chat File Finder</h1>
-<p align="center">Find files in your Codex chats and open their folders in File Explorer.　<a href="docs/README.zh-CN.md">简体中文</a></p>
+<p align="center">Find a file from a Codex chat, or find the chat from a file.　<a href="docs/README.zh-CN.md">简体中文</a></p>
 <p align="center"><a href="https://github.com/YonderHollowSam/chat-file-finder/releases/download/v3.4.0-preview.4-lite/ChatFileFinder.exe"><img src="docs/images/download-en.svg" width="266" alt="Download for Windows x64"></a></p>
 <p align="center"><a href="https://github.com/YonderHollowSam/chat-file-finder/releases/tag/v3.4.0-preview.4-lite">3.4.0-preview.4 Lite · Unsigned</a> · Requires <a href="https://dotnet.microsoft.com/en-us/download/dotnet/10.0">.NET 10 Desktop Runtime x64</a></p>
 
-**[What’s new since 2.8](CHANGELOG.md#english)** · Search all projects, trace a file to its chat, compare versions and export selected files from a task.
+![Search chats, preview files, compare drafts, export a ZIP and review usage. Illustrated demo.](docs/images/overview-en.gif)
 
-![Find Report.pdf in a saved Codex chat, compare Draft and Final, then open the file from Explorer.](docs/images/tour-en.gif)
+[**Watch the 60-second tour**](https://github.com/YonderHollowSam/chat-file-finder/releases/download/v3.4.0-preview.4-lite/CFF-34-full-en.mp4) · [Changelog](CHANGELOG.md#english) · [Getting started](docs/PREVIEW.md) · [Privacy](SECURITY.md)
 
-[Watch the 32-second demo (MP4)](https://github.com/YonderHollowSam/chat-file-finder/releases/download/v2.8.0-preview.1-lite/Chat-File-Finder-en.mp4) · [Static image](docs/images/find-en.png) · Illustrated example
+*Illustrated demo with sample files, app details and simulated usage.*
 
-![Select a supported image or text file and press Space to preview it. Show in folder opens File Explorer.](docs/images/preview-en.png)
+## Find and preview
 
-![Compare total tokens and share by project. Usage analytics works with model monitoring off.](docs/images/usage-en.png)
+![Remember half a filename? Quick search](docs/images/1-search-en.png)
 
-![The timeline compares requested and reported model names. A mismatch does not confirm rerouting.](docs/images/labels-en.png)
+Press **Enter** for the last 12 chats in one project or **Ctrl+Enter** for all projects. Include archived chats when needed. Sort by **Last modified** if an old draft came up in a newer chat.
 
-![Pin a thread in the floating window to keep its model labels and token count visible.](docs/images/float-en.png)
+![Check the layout before you send Preview](docs/images/2-preview-en.png)
 
-*The demo and images use sample data from an earlier build. The ring illustrates the table values.*
+Press **Space** on a trusted file. Browse image thumbnails, text, code, PDFs and Office documents. With Microsoft Office installed, try **Local Office PDF** for DOCX, XLSX and PPTX. **Open** and double-click still use your default app.
 
-## Find a file
+<details>
+<summary>Search settings and preview limits</summary>
 
-<a name="find-a-file"></a>
+Use **Ctrl+D** for favorites in Quick search. Set a global shortcut, opt into the last 50 opened paths or save an encrypted index. Exclude folders and clear the cache in Settings. Search a project for a moved file or folder.
 
-Type a filename on the home screen. **Enter** searches the latest 12 chats in one project. **Ctrl+Enter** searches local history across projects. Choose **Last modified** to see the most recently edited copy first.
+Ordinary web links are disabled in a temporary copy. PPTX also has a slide text view. Conversion requires local Office and a PDF preview handler. Protected documents or external resources can block it.
 
-| Task | Action |
-|---|---|
-| See which chat mentioned a file | **File history** → drop in one file |
-| Compare two drafts | **File history** → drop in both files |
-| Preview a document | Select the file and press **Space**. For DOCX, XLSX or PPTX, try **Local Office PDF** with Microsoft Office installed. |
-| Collect files from a turn | **Tasks** → **Load turn files** → select files → **Export ZIP** |
-| Explore token use or quota changes | **Usage analytics** → **Usage trends** or **Balance changes** |
+</details>
 
-**Open** and double-click use your default app. Only preview files you trust. [Setup and limitations](docs/PREVIEW.md)
+## Trace and compare
 
-**Moved a file?** Search the project for the same name, then check the path. The app cannot recover deleted files.
+![Which chat changed this file? Find source](docs/images/3-trace-en.png)
 
-**Do I need to restart Codex?** You can search files and review usage while Codex is running. Local totals may be incomplete and should not be used for billing.
+Drop one file into **File history** to see recorded changes, reply links and mentions of the same path. Select a match to see other files from that chat. A moved or renamed file may be missed.
 
-**What does it read?** File search reads saved conversations locally. Model monitoring is off by default. Diagnostics can include chats and code. [Privacy and security](SECURITY.md)
+![What changed between drafts? Versions](docs/images/4-compare-en.png)
+
+Drop in two files or Ctrl-select likely versions. Compare extracted text, cell values and formulas, or put two images side by side. A final marker can reveal a later edit. It cannot recover an overwritten copy.
+
+<details>
+<summary>How file history works</summary>
+
+File history uses non-archived local records. A path match alone cannot prove who created a file.
+
+Nearby files with similar names are candidates. Text comparison omits graphics and formatting. Final markers use a local digest.
+
+</details>
+
+## Follow tasks and collect files
+
+![Three projects in one view Tasks](docs/images/5-tasks-en.png)
+
+Filter tasks by project to see the last event, observed time and tokens. Keep the board open or minimized to get an alert when a completion event arrives.
+
+![Choose what goes in the ZIP Export ZIP](docs/images/6-pack-en.png)
+
+Choose **Load turn files** and check the items to include. Duplicate names get numbered in the ZIP. You can also select multiple files and press **Ctrl+C** or drag them out together.
+
+<details>
+<summary>Task coverage and ZIP privacy</summary>
+
+The board reads the tails of up to 80 recent session files and shows up to four turns from each. A quiet turn may still be running.
+
+Add files manually when needed. ZIPs are unencrypted and contain current file contents and metadata. Review the selection before sharing.
+
+</details>
+
+## Review usage and quota
+
+![Where did the tokens go? Usage trends](docs/images/7-trends-en.png)
+
+Explore today by hour or the last 7, 30 or 90 days by day. Scan earlier local records and filter by project, model or thread. Local totals may be incomplete and should not be used for billing.
+
+![How much quota was left? Balance changes](docs/images/8-quota-en.png)
+
+See the countdown and the last sample before a scheduled reset. **Balance changes** compares consecutive readings. Filter for early increases or a previously exhausted balance. Exact usage between samples is unknown.
+
+<details>
+<summary>Model labels, online checks and storage</summary>
+
+Optional model monitoring lets you pin a session and see model labels and tokens in a floating window. A label difference alone cannot confirm rerouting.
+
+Enable alerts separately from online checks. Choose fixed intervals, near-reset checks or custom overnight hours. Optionally encrypt query history for 7, 30 or 90 days, or clear it manually.
+
+</details>
+
+## Setup and privacy
+
+You can search and review usage without restarting Codex. The index starts in memory. Scheduled online checks, saved quota samples and model monitoring are off by default. Diagnostics may contain chats and code. [Read the preview notes](docs/PREVIEW.md)
 
 <details>
 <summary>Install and verify</summary>
