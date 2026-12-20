@@ -11,9 +11,12 @@ public sealed record FileHit(string FullPath,string Source,DateTimeOffset Time,b
     public DateTimeOffset Modified {get;init;}
     public bool IsDirectory {get;init;}
     public bool Missing {get;init;}
+    public string Project {get;init;}="";
+    public string ProjectLabel=>Project==""?ShortId:Safe.Project(Project);
+    public string ModifiedStamp=>Modified==default?"—":Modified.ToLocalTime().ToString("yyyy-MM-dd HH:mm");
     public string Filename=>Path.GetFileName(FullPath);
     public string Location=>Path.GetDirectoryName(FullPath)??"";
-    public string Stamp=>Time==default?"—":Time.ToLocalTime().ToString("MM-dd HH:mm");
+    public string Stamp=>Time==default?"—":Time.ToLocalTime().ToString("yyyy-MM-dd HH:mm");
     public string Action=>Ui.T(Missing?"路径失效":Allowed?"可打开":"仅定位");
     public string SourceLabel=>Ui.T(Source);
     public string Group=>IsDirectory?"文件夹":Path.GetExtension(FullPath).ToLowerInvariant() switch {
@@ -31,6 +34,8 @@ public sealed record FileHit(string FullPath,string Source,DateTimeOffset Time,b
 }
 public record ScanResult(FileHit[] Hits,bool Partial,int Unresolved,int Skipped)
 {
+    public string[] Projects {get;init;}=[];
+    public int Sessions {get;init;}
     public FileHit[] Missing {get;init;}=[];
 }
 
@@ -49,6 +54,8 @@ public static class FileQuery
         var filtered=hits.Where(x=>(source==null || source==x.Source) &&
             (group==null || group==x.Group) && Matches(x.FullPath,terms));
         return order switch {
+            3=>filtered.OrderByDescending(x=>x.Modified).ThenByDescending(x=>x.Time)
+                .ThenBy(x=>x.FullPath,StringComparer.OrdinalIgnoreCase).ToList(),
             1=>filtered.OrderBy(x=>x.Filename,StringComparer.OrdinalIgnoreCase).ToList(),
             2=>filtered.OrderBy(x=>x.GroupLabel).ThenBy(x=>x.Filename).ToList(),
             _=>filtered.OrderByDescending(x=>x.Time).ThenBy(x=>x.IsDirectory).ThenByDescending(x=>x.Modified).ToList()

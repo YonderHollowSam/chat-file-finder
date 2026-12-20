@@ -6,7 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Deterministic>true</Deterministic>
     <Product>Chat File Finder</Product>
-    <Version>2.8.0-preview.3</Version>
+    <Version>3.4.0-preview.4</Version>
     <PackageLicenseExpression>MPL-2.0</PackageLicenseExpression>
     <Company>Chat File Finder contributors</Company>
   </PropertyGroup>

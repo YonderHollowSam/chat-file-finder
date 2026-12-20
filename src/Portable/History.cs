@@ -5,6 +5,8 @@ namespace Watch;
 
 public sealed record History(UsageItem[] Rows,int Files,int Unreadable,int Skipped,bool Capped)
 {
+    public Limits[] Samples {get;init;}=[];
+    public ResetPoint[] Resets {get;init;}=[];
     public static History Read(ISessionSource profile,DateTimeOffset since,CancellationToken token,IProgress<int>? progress=null)
     {
         token.ThrowIfCancellationRequested();
@@ -18,6 +20,7 @@ public sealed record History(UsageItem[] Rows,int Files,int Unreadable,int Skipp
         int files=0,unreadable=0,skipped=0;
         bool capped=paths.Length>300;
         var ambiguous=new HashSet<string>();
+        var quotas=new UsageBook();
         var rows=new Dictionary<string,UsageItem>();
         byte[] block=new byte[128*1024];
         foreach(var path in paths.Take(300)){
@@ -29,14 +32,24 @@ public sealed record History(UsageItem[] Rows,int Files,int Unreadable,int Skipp
                 using var file=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.ReadWrite|FileShare.Delete,4096,FileOptions.SequentialScan);
                 using var header=SessionFiles.Header(file);
                 var owner=Parsing.Header(header.RootElement,profile.Id+"/file/"+Safe.Token(path),profile.PosixPaths);
-                if(owner==null || owner.Thread=="" || !path.EndsWith("-"+owner.Thread+".jsonl",profile.PosixPaths?StringComparison.Ordinal:StringComparison.OrdinalIgnoreCase)){
+                string stem=Path.GetFileNameWithoutExtension(path);
+                int suffix=stem.LastIndexOf('_');
+                if(suffix>0 && Guid.TryParseExact(stem[(suffix+1)..],"D",out _))stem=stem[..suffix];
+                if(owner==null || owner.Thread=="" || !stem.EndsWith("-"+owner.Thread,profile.PosixPaths?StringComparison.Ordinal:StringComparison.OrdinalIgnoreCase)){
                     unreadable++;continue;
                 }
                 var reader=new LineBuffer();
                 void Accept(ReadOnlyMemory<byte> line){
-                    if(line.Span.IndexOf("\"token_usage_record\""u8)<0)return;
+                    if(line.Span.IndexOf("\"token_usage_record\""u8)<0 && line.Span.IndexOf("\"rate_limits\""u8)<0)return;
                     try{
                         using var doc=JsonDocument.Parse(line);
+                        var rootItem=doc.RootElement;
+                        if(rootItem.Str("type")=="event_msg" && rootItem.TryGetProperty("payload",out var part) &&
+                            part.Str("type")=="token_count" && part.TryGetProperty("rate_limits",out var bucket) &&
+                            DateTimeOffset.TryParse(rootItem.Str("timestamp"),out var at) && at>=since && at<=DateTimeOffset.UtcNow){
+                            if(part.Str("thread_id") is {Length:>0} id && id!=owner.Thread)return;
+                            quotas.Quota(Limits.Parse(bucket,at,false));return;
+                        }
                         if(Parsing.Rollout(doc.RootElement,owner,true) is not { Kind:Signal.Usage } e || e.At<since)return;
                         if(e.Response=="" || e.Turn=="" || Tokens.Parse(doc.RootElement.GetProperty("payload")) is not {} tokens){
                             skipped++;return;
@@ -65,6 +78,6 @@ public sealed record History(UsageItem[] Rows,int Files,int Unreadable,int Skipp
             }
             progress?.Report(100*(files+unreadable)/Math.Min(paths.Length,300));
         }
-        return new(rows.Values.ToArray(),files,unreadable,skipped,capped);
+        return new(rows.Values.ToArray(),files,unreadable,skipped,capped){Resets=quotas.Snapshot().Resets,Samples=quotas.Snapshot().Samples};
     }
 }

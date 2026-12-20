@@ -23,6 +23,16 @@ public partial class Launcher
         viewer.RestoreWindow();
         if(!Busy)Hide();
     }
+    TaskBoard? board;
+    void TasksClicked(object sender,RoutedEventArgs e)=>ShowBoard();
+    void ShowBoard(){
+        if(quitting)return;
+        if(board==null){
+            board=new TaskBoard(SearchLibrary.Current);
+            board.Closed+=(_,_)=>board=null;
+        }
+        board.Show();board.WindowState=WindowState.Normal;board.Activate();
+    }
     internal UsageWindow? analysis;
     void UsageClicked(object sender,RoutedEventArgs e)=>ShowUsage();
     internal void ShowUsage()
@@ -155,6 +165,7 @@ public partial class Launcher
         quitting=true;
         updates?.Dispose();
         clock.Stop();
+        board?.Close();
         analysis?.Close();
         viewer?.ShutdownMonitor();
         restoreWait.Unregister(null);restoreSignal.Dispose();

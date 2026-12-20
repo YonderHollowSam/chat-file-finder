@@ -1,0 +1,57 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<Window x:Class="CodexLaunch.RevisionWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="{DynamicResource '来源与版本'}" Icon="{StaticResource AppIcon}" Background="#101010" Foreground="#EEE" FontFamily="Microsoft YaHei UI" FontSize="13"
+ Width="990" Height="650" MinWidth="820" MinHeight="510" WindowStartupLocation="CenterOwner" AllowDrop="True" Drop="Dropped" DragOver="DragFiles">
+ <Grid Margin="22,18">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <DockPanel>
+   <Button Content="{DynamicResource '选择其他文件'}" DockPanel.Dock="Right" Click="PickFile"/>
+   <TextBlock Name="TitleLine" FontWeight="SemiBold" FontSize="20" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+  </DockPanel>
+  <TextBlock Grid.Row="1" Name="Location" Foreground="#AAA" TextTrimming="CharacterEllipsis" Margin="0,5,0,16" ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}"/>
+  <TabControl Name="Pages" Grid.Row="2" Background="#151515" BorderBrush="#333" SelectionChanged="ChooseTab">
+   <TabItem Header="{DynamicResource '反查来源'}">
+    <DataGrid BorderThickness="0" Name="Sources" AutoGenerateColumns="False" SelectionMode="Single" IsReadOnly="True" HeadersVisibility="Column" CanUserAddRows="False" ClipboardCopyMode="None" RowHeight="37" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#333" Background="#171717" SelectionChanged="Selected" MouseDoubleClick="ShowChat">
+     <DataGrid.Columns>
+      <DataGridTextColumn Width="172" Header="{DynamicResource '对话时间'}" Binding="{Binding Date}"/>
+      <DataGridTextColumn Width="148" Header="{DynamicResource '来源'}" Binding="{Binding Evidence}"/>
+      <DataGridTextColumn Width="*" Header="{DynamicResource '对话'}" Binding="{Binding Caption}"/>
+      <DataGridTextColumn Width="180" Header="{DynamicResource '项目'}" Binding="{Binding Project}"/>
+     </DataGrid.Columns>
+    </DataGrid>
+   </TabItem>
+   <TabItem Header="{DynamicResource '版本时间轴'}">
+    <DataGrid BorderThickness="0" Name="Copies" AutoGenerateColumns="False" SelectionMode="Extended" IsReadOnly="True" HeadersVisibility="Column" CanUserAddRows="False" ClipboardCopyMode="None" RowHeight="50" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#333" Background="#171717" SelectionChanged="Selected">
+     <DataGrid.Columns>
+      <DataGridTextColumn Width="172" Header="{DynamicResource '修改时间'}" Binding="{Binding Date}"/>
+      <DataGridTemplateColumn Width="*" Header="{DynamicResource '文件与所在目录'}"><DataGridTemplateColumn.CellTemplate><DataTemplate>
+       <StackPanel ToolTip="{Binding Path}"><TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" FontWeight="SemiBold"/>
+        <TextBlock Text="{Binding Path}" FontSize="12" Foreground="#AAA" TextTrimming="CharacterEllipsis"/></StackPanel>
+      </DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+      <DataGridTextColumn Width="125" Header="Bytes" Binding="{Binding Size}"/>
+      <DataGridTextColumn Width="152" Header="{DynamicResource '状态'}" Binding="{Binding Kind}"/>
+     </DataGrid.Columns>
+    </DataGrid>
+   </TabItem>
+   <TabItem Header="{DynamicResource '版本比较'}">
+    <DockPanel>
+     <UniformGrid Name="Pictures" Columns="2" DockPanel.Dock="Bottom" Height="230" Visibility="Collapsed">
+      <Image Name="ImageA" Stretch="Uniform" Margin="6"/>
+      <Image Name="ImageB" Stretch="Uniform" Margin="6"/>
+     </UniformGrid>
+    <TextBox Name="Difference" Background="#181818" Foreground="#EEE" Padding="14" BorderThickness="0" IsReadOnly="True" IsUndoEnabled="False" TextWrapping="Wrap" FontFamily="Consolas,Microsoft YaHei UI" VerticalScrollBarVisibility="Auto"/>
+    </DockPanel>
+   </TabItem>
+  </TabControl>
+  <TextBlock Name="Info" Grid.Row="3" TextWrapping="Wrap" Foreground="#CCC" Margin="0,12"/>
+  <DockPanel Grid.Row="4">
+   <Button Name="Compare" DockPanel.Dock="Right" Content="{DynamicResource '版本比较'}" Background="#EFEFEF" Foreground="Black" Margin="8,0,0,0" Click="RunDiff"/>
+   <Button Name="Mark" DockPanel.Dock="Right" Content="{DynamicResource '标记定稿'}" Margin="8,0,0,0" Click="MarkFile"/>
+   <CheckBox Name="OfficeMode" Content="{DynamicResource '本机 Office 转 PDF'}" ToolTip="{DynamicResource '只影响预览。打开文件和双击仍使用默认应用。仅限可信文档。'}" Margin="10,0" DockPanel.Dock="Right" VerticalAlignment="Center"/>
+   <Button Name="Peek" DockPanel.Dock="Right" Content="{DynamicResource '预览'}" Margin="8,0,0,0" Click="Preview"/>
+   <Button Name="More" DockPanel.Dock="Right" Content="{DynamicResource '添加对比文件'}" Click="AddFile"/>
+   <Button Name="Chat" DockPanel.Dock="Left" Content="{DynamicResource '查看对话文件'}" Click="ShowChat"/>
+   <TextBlock/>
+  </DockPanel>
+ </Grid>
+</Window>

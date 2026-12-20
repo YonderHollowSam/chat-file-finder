@@ -43,18 +43,21 @@
     <Button Name="UpdatesButton" Content="{DynamicResource '版本与更新'}" Click="ShowUpdates" HorizontalAlignment="Right"
             Height="29" Margin="0,0,64,0" Padding="11,0" Background="#292929" Foreground="#ECECEC" FontSize="12"/>
     <local:FileCard Grid.Row="2" x:Name="Files"/>
-    <Button Grid.Row="3" Name="ViewUsage" Click="UsageClicked" Height="46" Margin="0,12,0,0"
+    <UniformGrid Grid.Row="3" Columns="2">
+    <Button Name="Dashboard" Content="{DynamicResource '任务看板'}" Click="TasksClicked" Height="46" Margin="0,12,5,0" Background="#282828" Foreground="#EEE" FontWeight="SemiBold"/>
+    <Button Name="ViewUsage" Click="UsageClicked" Height="46" Margin="0,12,0,0"
             Background="#202020" Foreground="#F4F4F4" Padding="0" AutomationProperties.Name="{DynamicResource '用量分析'}"
             ToolTip="{DynamicResource '关闭模型监测也可查看本机用量'}">
-      <Grid Width="484">
+      <Grid Width="220">
         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
           <Path Stroke="#D9D9D9" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
                 Data="M1 1 V17 H18 M6 13 V9 M11 13 V4 M16 13 V7" Margin="0,0,10,0" VerticalAlignment="Center"/>
           <TextBlock Text="{DynamicResource '用量分析'}" FontWeight="SemiBold"/>
         </StackPanel>
-        <TextBlock Text="{DynamicResource 'Token 统计与账户额度  ›'}" Foreground="#C8C8C8" FontSize="13" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+        <TextBlock Text="›" Foreground="#C8C8C8" FontSize="13" HorizontalAlignment="Right" VerticalAlignment="Center"/>
       </Grid>
     </Button>
+    </UniformGrid>
     <Grid Grid.Row="4" Margin="1,4,1,0">
       <TextBlock VerticalAlignment="Center" FontSize="17" FontWeight="SemiBold" Text="{DynamicResource '启动 Codex'}"/>
       <TextBlock Name="Heading" VerticalAlignment="Center" HorizontalAlignment="Right" FontSize="14" Foreground="#D9D9D9" Text="{DynamicResource '准备就绪'}"/>

@@ -56,6 +56,16 @@ internal static class PhaseThree
         check(official is {Five.Used:15,Week.Used:44,Live:true},"manual quota buckets by duration");
         book.Quota(official);book.Quota(local);
         check(book.Snapshot().Quota==official && LimitWindow.Remaining(new(300,10,now),now)=="待刷新","newest complete snapshot and expired reset");
+        var resetBook=new UsageBook();
+        var due=now.AddMinutes(-3);
+        resetBook.Quota(new(due.AddMinutes(-1),new(300,72,due),new(10080,25,due),false));
+        resetBook.Quota(new(due.AddMinutes(-4),new(300,35,due),null,false));
+        resetBook.Quota(new(due,new(300,0,due),null,false));
+        resetBook.Quota(new(now,new(300,9,now.AddHours(4)),null,true));
+        resetBook.Quota(new(due.AddMinutes(-8),new(300,10,due.AddSeconds(3)),null,false));
+        var saved=resetBook.Snapshot().Resets;
+        check(saved.Length==3 && saved.Single(r=>r.Minutes==300 && r.Reset==due).Left=="28%" &&
+            saved.Single(r=>r.Minutes==10080).Left=="75%","separate windows, out-of-order samples and exact boundary");
         var root=Directory.CreateDirectory(Path.Combine(tmp,"analytics")).FullName;
         var profile=Profile.Open(root);
         var folder=Directory.CreateDirectory(Path.Combine(root,"sessions"));
@@ -90,6 +100,23 @@ internal static class PhaseThree
         File.Copy("artifacts/checks/idle.png",image);
         check(PreviewData.Read(image)?.Picture?.PixelWidth>0 && PreviewData.Read(FileAt("broken.jpg","invalid"))==null,"raster preview and invalid image");
         check(ConversationFiles.Search(root,null,"REPORT sample .md",default).Hits.Single().FullPath==textFile,"multi-term project search");
+        var thumbnail=ImageTile.Decode(image);
+        check(thumbnail!=null && thumbnail.IsFrozen && Math.Max(thumbnail.PixelWidth,thumbnail.PixelHeight)<=96 &&
+            ImageTile.Decode(textFile)==null,"image thumbnail size, immutable and format limited");
+        var textHit=new FileHit(textFile,"",default,true);
+        var imageHit=new FileHit(image,"",default,true);
+        var items=FileInteractions.Payload([textHit,imageHit,textHit]);
+        check(items?.GetData(DataFormats.FileDrop) is string[] paths && paths.SequenceEqual(new[]{textFile,image}) &&
+            items.GetData("Preferred DropEffect") is MemoryStream effect && BitConverter.ToInt32(effect.ToArray())==1,"copy-only file array without clipboard side effects");
+        check(FileInteractions.Payload([textHit,imageHit with{Missing=true}])==null &&
+            FileInteractions.Payload([textHit,imageHit with{FullPath=@"\\server\share\file.jpg"}])==null,"reject entire missing or remote selection");
+        foreach(var ext in new[]{"docx","pptx","xlsx","pdf","doc","xls","ppt"}){
+            var bad=FileAt("broken."+ext,"not a document");
+            bool rejected=false;
+            try{using var test=DocumentView.Validate(bad);}catch(InvalidDataException){rejected=true;}
+            check(PreviewData.Accepts(bad) && rejected,"validate local document "+ext);
+        }
+        check(!PreviewData.Accepts(Path.Combine(root,"unsafe.docm")) && !PreviewData.Accepts(Path.Combine(root,"secret.xlsx")),"exclude macros and sensitive documents");
         var preview=new PreviewWindow(textFile){Left=-2500,Top=-1500,WindowStartupLocation=WindowStartupLocation.Manual,ShowActivated=false};
         preview.Show();
         for(int i=0;i<50 && preview.Plain.Text.Length==0;i++)await Task.Delay(20);
@@ -97,6 +124,9 @@ internal static class PhaseThree
         preview.Close();
         var win=new UsageWindow(profile){Left=-2500,Top=-1500,WindowStartupLocation=WindowStartupLocation.Manual,ShowActivated=false};
         win.Show();win.Range.SelectedIndex=3;
+        win.UpdateData(resetBook.Snapshot(),current);
+        win.Tabs.SelectedIndex=2;await Task.Delay(100);save((FrameworkElement)win.Content,"reset-zh");win.Tabs.SelectedIndex=0;
+        check(win.ResetRows.Items.Count==2,"expired windows only in reset history");
         win.UpdateData(book.Snapshot(),current);
         await Task.Delay(100);
         check(win.Totals.Items.Count==2 && win.SumVal.Text=="1,800" && !win.Refresh.IsEnabled,"same folder name stays separate, local source offline");

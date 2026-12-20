@@ -40,6 +40,9 @@ public sealed record StockInstall(string Root)
         return false;
     }
     public bool Verify()=>Inspect().Allowed;
+    public bool VerifyQuota(){
+        try{return InspectLocal(true).Allowed;}catch{return false;}
+    }
     public (bool Allowed,string Reason) Inspect()
     {
         try{return InspectLocal();}
@@ -60,12 +63,15 @@ public sealed record StockInstall(string Root)
         if(!OfficialPackage.Signed(Core) || !OfficialPackage.Signed(Gui))return "Windows 签名检查未通过";
         return null;
     }
-    private (bool Allowed,string Reason) InspectLocal()
+    private (bool Allowed,string Reason) InspectLocal(bool queryOnly=false)
     {
         if(PackageError() is {} error)return (false,error);
         var parts=Path.GetFileName(Root).Split('_');
         using var file=File.OpenRead(Core);
         string hash=Convert.ToHexString(SHA256.HashData(file));
+        // Offline schema verified for account/rateLimits/read only. No diagnostic launch permission.
+        if(queryOnly && parts[1]=="26.1215.5372.0" && hash=="EEC68E349BE489DAE916A63C8D63DED1E5ED4467D8938672F48FD8FCD3F47E57")
+            return (true,"quota");
         string mode=Classify(parts[1],hash,UpdateCatalog.Saved());
         return mode=="" ? (false,"新核心尚未验证，可普通启动") : (true,mode);
     }

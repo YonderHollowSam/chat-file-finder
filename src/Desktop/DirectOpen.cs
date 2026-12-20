@@ -107,6 +107,9 @@ internal static class DirectOpen
                     UseShellExecute=true,ErrorDialog=false
                 });
             }
+            if(launch==null){
+                try{SearchLibrary.Current.Opened(file.File!);}catch{/* Do not fail a successful open. */}
+            }
             return file;
         } catch(Win32Exception ex) {
             return file with{Error=ex.NativeErrorCode==1155?Ui.T("未设置默认应用，请选择打开方式。"):

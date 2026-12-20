@@ -69,12 +69,14 @@ public partial class FileCard:UserControl
         ShowResult(raw==null?new OpenResult(null,DirectOpen.OneFile):DirectOpen.Open(raw,OpenInShell));
     }
     internal string? PreferredThread {get;set;}
+    void ShowFinder(object sender,RoutedEventArgs e)=>Finder.ShowSearch();
     void Find(bool recent)=>ChatPicker.OpenFor(Window.GetWindow(this),PreferredThread,
         SearchHome.Visibility==Visibility.Visible?Keyword.Text.Trim():null,recent);
     void FromChatClick(object sender,RoutedEventArgs e)=>Find(false);
     void RecentClick(object sender,RoutedEventArgs e)=>Find(true);
+    void HistoryClick(object sender,RoutedEventArgs e)=>ChatPicker.OpenFor(Window.GetWindow(this),PreferredThread,Keyword.Text.Trim(),history:true);
     void SearchKey(object sender,KeyEventArgs e){
-        if(e.Key==Key.Enter){e.Handled=true;Find(true);}
+        if(e.Key==Key.Enter){e.Handled=true;if(Keyboard.Modifiers==ModifierKeys.Control)HistoryClick(sender,e);else Find(true);}
         else if(e.Key==Key.Escape){e.Handled=true;Keyword.Clear();}
     }
     void PasteClick(object sender,RoutedEventArgs e)=>OpenPath(DirectOpen.ClipboardPath());
@@ -159,6 +161,38 @@ internal static class QuickFiles
     {
         LanguagePack.ReadPreference();
         OpenResult? result=null;
+        if(args is ["--versions"] or ["--usage"] or ["--tasks"]){
+            var independent=new App();
+            independent.InitializeComponent();LanguagePack.Load(true);
+            independent.ShutdownMode=ShutdownMode.OnMainWindowClose;
+            Window standalone;
+            if(args[0]=="--tasks")standalone=new TaskBoard(SearchLibrary.Current);
+            else if(args[0]=="--usage"){
+                var usage=new UsageWindow(Profile.Open());
+                usage.Loaded+=(_,_)=>usage.UseLocal();
+                standalone=usage;
+            }else standalone=new RevisionWindow(SearchLibrary.Current,[]);
+            independent.MainWindow=standalone;
+            return independent.Run(standalone);
+        }
+        if(args is ["--quick-search"]){
+            var quickApp=new App();
+            quickApp.InitializeComponent();LanguagePack.Load(true);
+            quickApp.ShutdownMode=ShutdownMode.OnMainWindowClose;
+            var finder=new Finder(SearchLibrary.Current);
+            quickApp.MainWindow=finder;
+            Finder.AttachStandalone(finder);
+            return quickApp.Run(finder);
+        }
+        if(args is ["--file-center"]){
+            var filesApp=new App();
+            filesApp.InitializeComponent();
+            LanguagePack.Load(true);
+            filesApp.ShutdownMode=ShutdownMode.OnMainWindowClose;
+            var picker=new ChatPicker(Profile.Open(),null);
+            filesApp.MainWindow=picker;
+            return filesApp.Run(picker);
+        }
         if(args is ["--file"]) {}
         else if(args is ["--clipboard"]) {
             string? clip=DirectOpen.ClipboardPath();

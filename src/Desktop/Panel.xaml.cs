@@ -63,6 +63,7 @@ public partial class Launcher:Window
         Fit.MaxHeight=Math.Max(320,SystemParameters.WorkArea.Height-62);
         Fit.MaxWidth=Math.Max(320,SystemParameters.WorkArea.Width-28);
         Files.ExpandForLauncher();
+        if(services==null)Finder.Attach(this);
         FileCard.AllowSingleDrop(this,Files.OpenPath);
         profile=source;
         ops=services??new LaunchOps();
@@ -81,9 +82,11 @@ public partial class Launcher:Window
         var menu=Graphite.Menu();
         menu.Items.Add(Ui.T("启动助手"),null,(_,_)=>Dispatcher.InvokeAsync(Restore));
         menu.Items.Add(Ui.T("版本与更新"),null,(_,_)=>Dispatcher.InvokeAsync(()=>ShowUpdates(null,null)));
+        menu.Items.Add(Ui.T("任务看板"),null,(_,_)=>Dispatcher.InvokeAsync(ShowBoard));
         menu.Items.Add(Ui.T("用量分析"),null,(_,_)=>Dispatcher.InvokeAsync(ShowUsage));
         menu.Items.Add(Ui.T("模型监测"),null,(_,_)=>Dispatcher.InvokeAsync(()=>{if(Monitor)ShowMonitor();else Restore();}));
         menu.Items.Add(Ui.T("从对话选文件"),null,(_,_)=>Dispatcher.InvokeAsync(()=>ChatPicker.OpenFor(null,viewer?.CurrentThread)));
+        menu.Items.Add(Ui.T("快捷搜索"),null,(_,_)=>Dispatcher.InvokeAsync(Finder.ShowSearch));
         menu.Items.Add(Ui.T("文件直开"),null,(_,_)=>Dispatcher.InvokeAsync(()=>QuickFiles.ShowPanel()));
         menu.Items.Add(Ui.T("粘贴并打开文件"),null,(_,_)=>Dispatcher.InvokeAsync(()=>QuickFiles.Open(DirectOpen.ClipboardPath())));
         menu.Items.Add(Ui.T("退出助手"),null,(_,_)=>Dispatcher.InvokeAsync(Quit));

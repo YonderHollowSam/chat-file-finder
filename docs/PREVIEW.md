@@ -1,24 +1,40 @@
-# 对话文件助手 / Chat File Finder · 2.8.0-preview.3
+# Chat File Finder · 3.4.0-preview.4 Lite
 
-**Windows x64 轻量预览版。** 本项目由独立开发者维护，用于检索 Codex 桌面版在本机保存的会话文件，与 OpenAI 没有隶属或背书关系。[下载轻量版 EXE](https://github.com/YonderHollowSam/chat-file-finder/releases/tag/v2.8.0-preview.3-lite)。需要 [.NET 10 桌面运行时 x64](https://dotnet.microsoft.com/zh-cn/download/dotnet/10.0)，无需编译。当前未提供公网更新服务。[私密报告安全漏洞](https://github.com/YonderHollowSam/chat-file-finder/security/advisories/new)。
+[Download / 下载](https://github.com/YonderHollowSam/chat-file-finder/releases/tag/v3.4.0-preview.4-lite) · [Changes / 更新日志](../CHANGELOG.md) · [中文使用说明](USAGE.zh-CN.md) · [Security / 隐私](../SECURITY.md)
+
+## Before you start
+
+- **Windows x64.** Install the [Microsoft .NET 10 Desktop Runtime x64](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) if needed. The EXE is unsigned. Compare its SHA-256 with the checksum in the same release. Keep Windows protections enabled.
+- **Upgrading.** Download to a new folder. Wait for active tasks before exiting the old helper and switching shortcuts. Avoid replacing an EXE while a diagnostic relay is running. This preview has no public automatic update feed.
+- **Search.** Enter checks the latest 12 chats in one project. Ctrl+Enter searches local Windows chat history. You can opt into archived chats. Check the folder before opening similarly named files. A missing or moved file may not be accessible.
+- **Preview.** Open and double-click use the system default. Space previews a selected file. Native document previews depend on local Microsoft handlers. For trusted DOCX, XLSX or PPTX files, enable **Local Office PDF** before previewing. Conversion requires desktop Microsoft Office and a PDF preview handler. Fonts, page breaks and spreadsheet print areas can affect output. Legacy Office files use native preview only.
+- **Tasks.** The board checks recent turns in the latest 80 accessible chat files, up to four turns per file and the last 4 MiB of each. Keep the board open or minimized for alerts. Review each item before exporting an unencrypted ZIP. It contains the current copies of the files.
+- **Usage.** Choose a date range and scan for earlier records. Totals are limited to available samples. Quota windows can change and local samples can span accounts. Online checks are optional and stop when the usage window closes. Empty periods mean the app lacks data. Avoid using these figures for billing.
+- **Monitoring.** File search and usage work without model monitoring. It starts off and requires a supported Codex desktop build and a fresh diagnostic launch. If the build is unknown, use a regular launch. Model labels alone do not establish rerouting or the model weights used.
+
+## Standalone windows
+
+Run one command in PowerShell from the download folder to open the corresponding window without starting Codex.
+
+| Window | Command |
+|---|---|
+| Quick search | `.\ChatFileFinder.exe --quick-search` |
+| File center | `.\ChatFileFinder.exe --file-center` |
+| File history | `.\ChatFileFinder.exe --versions` |
+| Tasks | `.\ChatFileFinder.exe --tasks` |
+| Usage analytics | `.\ChatFileFinder.exe --usage` |
 
 ## 试用前请确认
 
-- **程序与校验**　应用名为 Chat File Finder，文件名为 `ChatFileFinder.exe`。EXE 尚无 Windows Authenticode 发行签名。Windows 可能警告或拦截。只从可信渠道取得文件，核对来源与摘要，不要关闭安全保护。本次附带的 SHA256SUMS.txt 可用于校验文件内容。
-- **单独安装**　将 EXE 保存到新的本地文件夹。新名称使用独立的偏好目录和更新标识。旧版的快捷方式、联网许可和监测开关没有迁移。请勿覆盖旧版或在不同产品通道之间套用更新包。
-- **文件范围**　输入关键词后按回车，或点「最近交付」，筛选选中项目最近 12 个会话的交付记录。首先显示优先线程所属项目，如未指定则显示最近记录所属项目。可在文件中心切换项目。点「从对话选文件」查单次对话。不会扫描整台电脑，移走的文件不一定能找回。重名时核对目录再打开。
-- **诊断和隐私**　模型监测初始关闭。它需要受支持的商店版和一次全新启动。已有任务不会被接管。诊断进程在内存中可能接触完整输入和输出。敏感任务建议保持关闭。模型标识不一致不足以确认后台改道。未读取原始 WebSocket 握手头。
-- **用量与联网**　本地统计只包含读到的记录，不能用于精确计费。缓存包含在输入内，推理包含在输出内。额度缺失时不推算。手动账户检查及刷新额度可能联网。升级只检查本地签名目录。
-- **兼容性**　仅提供 Windows x64 桌面版本。未知核心保留普通启动，诊断暂停。尚未完成独立 Windows 用户、当前真实登录桌面冷启动、长期运行和实际多屏实测。macOS 和 Linux 只有共享层准备。
-- **反馈**　请勿把原始日志、个人目录、账户或聊天内容发到公开渠道。安全问题遵循安全报告说明。取得同版本源码可使用「版本与更新 → 许可与源码」。
+- **安装与升级**　Windows x64 轻量版需要 [.NET 10 桌面运行时 x64](https://dotnet.microsoft.com/zh-cn/download/dotnet/10.0)。预览版没有 Windows 发行签名，请核对同一次发布中的 SHA-256，保留系统防护。下载到新目录，待任务结束后退出旧版助手再切换快捷方式。不要覆盖仍在运行的程序。当前没有公网自动更新服务。
+- **搜索与预览**　回车搜索当前项目最近 12 个会话。Ctrl+Enter 跨项目查历史，可另选归档。空格在助手内预览，双击和「打开文件」使用系统默认应用。原生预览依赖本机组件。DOCX、XLSX 和 PPTX 可选「本机 Office 转 PDF」，需要已安装的桌面版 Microsoft Office 和 PDF 预览组件。仅处理可信文件，字体、分页和打印区域会影响结果。
+- **任务与打包**　看板查看最近 80 份可读会话文件，每份最多取末尾 4 MiB 和最近 4 轮。窗口打开或最小化时可提醒。打包的是当前磁盘内容，ZIP 不加密，请先核对文件。
+- **用量与重置**　选择日期范围后点补扫。空缺表示未读到记录，统计不能用于结算。余额回升可能源于切换账户或数据修正。定时查询需要确认，关闭用量窗口即停止。
+- **诊断兼容性**　查找文件和查看用量不需要开启模型监测。模型监测默认关闭，须用受支持的桌面核心重新启动诊断。已有任务不会被接管。模型标识不能证明实际权重或发生改道。
+- **独立入口**　可在下载目录通过上表命令单独打开快捷搜索、文件中心、来源与版本、任务看板或用量分析。
 
-## Before you try the preview
+## Feedback / 反馈
 
-Chat File Finder is an independent Windows x64 project for locating files referenced in local Codex desktop chats. It is not affiliated with or endorsed by OpenAI. The [lightweight EXE](https://github.com/YonderHollowSam/chat-file-finder/releases/tag/v2.8.0-preview.3-lite) requires the [.NET 10 Desktop Runtime for Windows x64](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). There is no hosted update endpoint. [Report vulnerabilities privately](https://github.com/YonderHollowSam/chat-file-finder/security/advisories/new).
+Use synthetic files for [issues](https://github.com/YonderHollowSam/chat-file-finder/issues/new/choose). Do not post raw logs, credentials, private paths or chat screenshots. [Report vulnerabilities privately](https://github.com/YonderHollowSam/chat-file-finder/security/advisories/new).
 
-- Run `ChatFileFinder.exe` from a new local folder. Windows may warn or block the unsigned EXE. Verify the source and checksums without disabling security protections. The SHA256SUMS.txt file lets you compare the file contents with the published checksum.
-- The new application has separate settings and an independent update channel. Old shortcuts and previous choices do not migrate. Do not apply updates across product channels.
-- Enter a filename on the home screen and press Enter for recent files from up to 12 chats in one project. Switch projects in the file center or select **Chat files** for one chat. Check duplicate filenames and paths manually.
-- Monitoring is off by default. Supported diagnostic launches may process private text in memory. A model label difference cannot establish server-side routing. Existing sessions are left alone.
-- Usage totals cover only loaded records. Manual account and quota checks may go online. An unknown client build can start normally without diagnostics. Real signed-in cold starts, independent Windows profiles, long sessions and physical multi-monitor layouts need further validation. No desktop releases for macOS or Linux yet.
-- Use **Updates → License and source** for the matching source. Keep sensitive reports, credentials and raw logs out of public discussions.
+本项目由独立开发者维护，与 OpenAI 无隶属关系。macOS 和 Linux 目前仅测试共享代码，没有桌面发行版。报告问题请使用虚构示例，勿上传个人数据。

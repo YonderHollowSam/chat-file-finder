@@ -100,11 +100,41 @@ public sealed record UsageItem(Evidence Original,Tokens? Cost,Evidence? Report=n
     }
     public string ProjectKey=>Original.Owner.ProjectKey??Project;
 }
+public sealed record ResetPoint(int Minutes,DateTimeOffset Reset,DateTimeOffset At,double Used,bool Live)
+{
+    // Reported deadlines often jitter by seconds. Keep an actual sample, never an average.
+    public static ResetPoint[] Latest(IEnumerable<ResetPoint> samples){
+        var retained=new List<ResetPoint>();
+        foreach(var group in samples.GroupBy(x=>x.Minutes)){
+            var ordered=group.OrderByDescending(x=>x.Reset);
+            ResetPoint? best=null;
+            DateTimeOffset anchor=default;
+            foreach(var item in ordered){
+                if(best==null || anchor-item.Reset>TimeSpan.FromMinutes(10)){
+                    if(best!=null)retained.Add(best);
+                    best=item;anchor=item.Reset;
+                }else if(item.At>best.At)best=item;
+            }
+            if(best!=null)retained.Add(best);
+        }
+        return retained.OrderByDescending(x=>x.Reset).Take(256).ToArray();
+    }
+    public string Window=>Minutes==300?Ui.Pick("5 小时","5 hours"):Ui.Pick("7 天","7 days");
+    public string Due=>Reset.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss");
+    public string Seen=>At.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss");
+    public string Left=>Math.Clamp(100-Used,0,100).ToString("0.##",CultureInfo.InvariantCulture)+"%";
+    public string Gap=>(Reset-At).ToString(@"d\.hh\:mm\:ss");
+    public string Source=>Live?Ui.Pick("账户查询","Account query"):Ui.Pick("本地记录","Local");
+}
 public sealed record Activity(UsageItem[] Items,Limits? Quota,int Duplicates,int Skipped,bool Truncated)
 {
+    public Limits[] Samples {get;init;}=[];
+    public ResetPoint[] Resets {get;init;}=[];
     public static readonly Activity Empty=new([],null,0,0,false);
     public static DateTimeOffset Since(int range,DateTimeOffset now)=>range switch {
         0=>new DateTimeOffset(now.LocalDateTime.Date),1=>new DateTimeOffset(now.LocalDateTime.Date.AddDays(-6)),
+        4=>new DateTimeOffset(now.LocalDateTime.Date.AddDays(-29)),
+        5=>new DateTimeOffset(now.LocalDateTime.Date.AddDays(-89)),
         _=>DateTimeOffset.MinValue
     };
     public static IEnumerable<UsageItem> Filter(IEnumerable<UsageItem> items,int range,DateTimeOffset now,Lane? current,int scope)
@@ -138,8 +168,28 @@ public sealed class UsageBook
         if(appended.Count>=256)Reorder();
         else appended.Add(row);
     }
+    readonly Queue<Limits> samples=new();
+    Limits[]? sampleSnapshot;
+    readonly Dictionary<(int,DateTimeOffset),ResetPoint> windows=new();
     public void Quota(Limits? sample)
     {
+        if(sample==null)return;
+        samples.Enqueue(sample);
+        if(samples.Count>50000)samples.Dequeue();
+        sampleSnapshot=null;cached=null;
+        foreach(var window in new[]{sample.Five,sample.Week}){
+            if(window?.Reset is not {} end || sample.At>=end ||
+                end-sample.At>TimeSpan.FromMinutes(window.Minutes+2))continue;
+            var key=(window.Minutes,end);
+            if(windows.TryGetValue(key,out var prior) && prior.At>=sample.At)continue;
+            windows[key]=new(window.Minutes,end,sample.At,window.Used,sample.Live);
+            if(windows.Count>2048){
+                var compact=ResetPoint.Latest(windows.Values);
+                windows.Clear();
+                foreach(var row in compact)windows[(row.Minutes,row.Reset)]=row;
+            }
+            cached=null;
+        }
         // Replace the snapshot as a whole. Never mix two different account windows.
         if(sample!=null && (quota==null || sample.At>quota.At)){quota=sample;cached=null;}
     }
@@ -210,6 +260,6 @@ public sealed class UsageBook
             Array.Copy(ordered,cursor,next,write,ordered.Length-cursor);
             ordered=next;appended.Clear();
         }
-        return cached=new(ordered,quota,duplicates,skipped,truncated);
+        return cached=new(ordered,quota,duplicates,skipped,truncated){Resets=ResetPoint.Latest(windows.Values),Samples=sampleSnapshot??=samples.ToArray()};
     }
 }

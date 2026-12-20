@@ -80,7 +80,7 @@ internal static class Probe {
         };
     }
     // Bound input before parsing. An unrelated notification never extends a deadline.
-    internal static Result Read(Stream input,TextWriter output,CancellationToken token,Action<Limits>? quota=null){
+    internal static Result Read(Stream input,TextWriter output,CancellationToken token,Action<Limits>? quota=null,bool light=false){
         bool ready=false;
         var clock=Stopwatch.StartNew();
         var buffer=new LineBuffer(2*1024*1024);
@@ -105,6 +105,7 @@ internal static class Probe {
                 ready=true;clock.Restart();
                 output.WriteLine("{\"method\":\"initialized\"}");
                 output.WriteLine(quota==null ? "{\"method\":\"account/read\",\"id\":2,\"params\":{\"refreshToken\":false}}" :
+                    light?"{\"method\":\"account/rateLimits/read\",\"id\":2,\"params\":{\"excludeResetCreditDetails\":true}}":
                     "{\"method\":\"account/rateLimits/read\",\"id\":2,\"params\":{}}");
             }else if(quota==null)result=ParseAccount(msg);
             else if(Limits.Parse(body,DateTimeOffset.Now,true) is {} snapshot){
@@ -138,7 +139,7 @@ internal static class Probe {
         }catch(Exception ex)when(ex is IOException or ObjectDisposedException){}
         finally{Array.Clear(scratch);}
     }
-    internal static Result Check(Install pkg,CancellationToken token,Action<Watch.Limits>? quota=null){
+    internal static Result Check(Install pkg,CancellationToken token,Action<Watch.Limits>? quota=null,bool scheduled=false){
         if(token.IsCancellationRequested)return Result.Canceled;
         var installed=new StockInstall(pkg.Root);
         if(!string.Equals(installed.Core,pkg.Cli,StringComparison.OrdinalIgnoreCase) ||
@@ -162,7 +163,7 @@ internal static class Probe {
                 if(!p.Start())return Result.InitFailed;
                 _=DiscardErrors(p.StandardError.BaseStream);
                 p.StandardInput.AutoFlush=true;
-                return Read(p.StandardOutput.BaseStream,p.StandardInput,token,quota);
+                return Read(p.StandardOutput.BaseStream,p.StandardInput,token,quota,scheduled && pkg.Version=="26.1215.5372.0");
             }catch{return token.IsCancellationRequested?Result.Canceled:Result.Failed;}
             finally{
                 try{p.StandardInput.Close();}catch{}

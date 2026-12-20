@@ -32,11 +32,12 @@
    </Grid.RowDefinitions>
    <StackPanel Name="SearchHome" Visibility="Collapsed">
     <DockPanel>
+     <Button Name="QuickSearch" DockPanel.Dock="Right" Padding="12,4" Content="{DynamicResource '快捷搜索'}" Click="ShowFinder"/>
      <Path DockPanel.Dock="Left" Stroke="#EEEEEE" StrokeThickness="1.8" StrokeLineJoin="Round" Margin="0,3,11,0" VerticalAlignment="Center"
            Data="M1,5 Q1,3 3,3 H10 L13,6 H22 Q24,6 24,8 V20 Q24,22 22,22 H3 Q1,22 1,20 Z M2,10 H23"/>
      <TextBlock FontSize="21" FontWeight="SemiBold" Text="{DynamicResource '查找对话文件'}"/>
     </DockPanel>
-    <TextBlock Margin="0,5,0,14" Text="{DynamicResource '按文件名查找，或在项目和对话中浏览。'}" Foreground="#BFBFBF" FontSize="13"/>
+    <TextBlock Margin="0,5,0,14" Text="{DynamicResource '回车查最近交付，Ctrl + Enter 查全部项目。'}" Foreground="#BFBFBF" FontSize="13"/>
     <Border Background="#111111" BorderBrush="#555555" BorderThickness="1" CornerRadius="8" Height="46">
      <DockPanel Margin="14,0">
       <Path DockPanel.Dock="Left" Data="M16,9 A7,7 0 1 1 2,9 A7,7 0 1 1 16,9 M14,14 L20,20" Stroke="#D0D0D0" StrokeThickness="1.7"
@@ -45,8 +46,8 @@
       <Grid>
        <TextBox Name="Keyword" MaxLength="256" PreviewKeyDown="SearchKey" FontSize="15" Background="Transparent" BorderThickness="0"
         Template="{StaticResource PathInput}" Foreground="#FFFFFF" SelectionBrush="#777777" CaretBrush="White" IsUndoEnabled="False"
-        VerticalContentAlignment="Center" AutomationProperties.Name="{DynamicResource '输入文件名或关键词，回车查最近交付'}"/>
-       <TextBlock Text="{DynamicResource '输入文件名或关键词，回车查最近交付'}" VerticalAlignment="Center" Foreground="#AAAAAA" IsHitTestVisible="False">
+        VerticalContentAlignment="Center" AutomationProperties.Name="{DynamicResource '输入文件名、文件夹或关键词'}"/>
+       <TextBlock Text="{DynamicResource '输入文件名、文件夹或关键词'}" VerticalAlignment="Center" Foreground="#AAAAAA" IsHitTestVisible="False">
         <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/>
          <Style.Triggers><DataTrigger Binding="{Binding Text,ElementName=Keyword}" Value=""><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers>
         </Style></TextBlock.Style>
@@ -56,7 +57,9 @@
     </Border>
    </StackPanel>
    <Grid Name="ActionRow" Grid.Row="1" Visibility="Collapsed" Margin="0,12,0,14">
-    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="10"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="8"/><ColumnDefinition Width="*"/><ColumnDefinition Width="8"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+    <Button Name="HistoryFiles" Grid.Column="4" Content="{DynamicResource '跨项目搜索'}" Click="HistoryClick" Height="40" FontWeight="SemiBold" FontSize="14"
+            ToolTip="{DynamicResource '读取本机各项目的完整会话记录。Ctrl + Enter'}"/>
     <Button Name="RecentFiles" Grid.Column="2" Content="{DynamicResource '最近交付'}" Click="RecentClick" Height="40" FontWeight="SemiBold" FontSize="14"
             ToolTip="{DynamicResource '在选中项目最近 12 个会话里查找'}"/>
    </Grid>

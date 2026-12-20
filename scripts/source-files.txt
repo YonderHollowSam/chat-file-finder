@@ -4,6 +4,7 @@
 .github/PULL_REQUEST_TEMPLATE.md
 .github/workflows/windows.yml
 .gitignore
+CHANGELOG.md
 ChatFileFinder.sln
 compatibility.json
 CONTRIBUTING.md
@@ -27,6 +28,7 @@ docs/images/usage-zh.png
 docs/LICENSING.md
 docs/PREVIEW.md
 docs/README.zh-CN.md
+docs/ROADMAP.md
 docs/USAGE.zh-CN.md
 LICENSE
 README.en.md
@@ -57,9 +59,14 @@ src/Desktop/ConversationFiles.cs
 src/Desktop/Details.xaml
 src/Desktop/Details.xaml.cs
 src/Desktop/DirectOpen.cs
+src/Desktop/DocumentView.cs
 src/Desktop/Entry.cs
 src/Desktop/FileCard.xaml
 src/Desktop/FileCard.xaml.cs
+src/Desktop/FileInteractions.cs
+src/Desktop/Finder.cs
+src/Desktop/Finder.xaml
+src/Desktop/SearchLibrary.cs
 src/Desktop/Graphite.cs
 src/Desktop/Graphite.ico
 src/Desktop/Graphite.png
@@ -71,7 +78,11 @@ src/Desktop/MainWindow.xaml
 src/Desktop/MainWindow.xaml.cs
 src/Desktop/MiniWindow.xaml
 src/Desktop/MiniWindow.xaml.cs
+src/Desktop/OfficePdf.cs
+src/Desktop/PreviewLinks.cs
 src/Desktop/Panel.xaml
+src/Desktop/QuotaJournal.cs
+src/Desktop/UsageInsights.cs
 src/Desktop/Panel.xaml.cs
 src/Desktop/PreviewWindow.xaml
 src/Desktop/PreviewWindow.xaml.cs
@@ -79,8 +90,14 @@ src/Desktop/Probe.cs
 src/Desktop/UpdateInstall.cs
 src/Desktop/Updates.xaml
 src/Desktop/Updates.xaml.cs
+src/Desktop/TaskBoard.xaml
+src/Desktop/TaskBoard.cs
+src/Desktop/TaskData.cs
 src/Desktop/UsageWindow.xaml
 src/Desktop/UsageWindow.xaml.cs
+src/Desktop/Versions.cs
+src/Desktop/Versions.xaml
+src/Desktop/VersionText.cs
 src/Portable/Analytics.cs
 src/Portable/ChatFileFinder.Portable.csproj
 src/Portable/Evidence.cs
